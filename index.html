@@ -6761,7 +6761,7 @@
        The text already in the HTML is the fallback if Supabase is slow/offline.
        ===================================================================== */
     (function () {
-      var SUPABASE_URL = 'https://ksdfircephlwgayamvdk.supabase.co/';
+      var SUPABASE_URL = 'https://ksdfircephlwgayamvdk.supabase.co';
       var SUPABASE_ANON_KEY = 'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz';
       var TABLE = 'hero', ROW_ID = 1, CACHE_KEY = 'hero_cache_v1', DEFAULT_START = '2022-06-01';
 
@@ -8225,7 +8225,7 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
   function shot(box, src, alt) { if (!box || !src) return false; box.classList.add('hasimg'); box.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">'; return true }
   var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   function newCard(n) {
-    var a = document.createElement('article'); a.className = 'pjcard pj' + (((n - 1) % 4) + 1);
+    var a = document.createElement('article'); a.className = 'pjcard in pj' + (((n - 1) % 4) + 1);
     a.innerHTML = '<div class="pjmedia"><div class="scr web"></div><div class="scr phone"></div><a class="pjview" href="#">View case study ' + arrow + '</a></div><div class="pjbody"><div><div class="pjmeta"><b></b><span></span></div><h3 class="pjname"></h3><p class="pjdesc"></p></div></div>';
     grid.appendChild(a); return a;
   }
