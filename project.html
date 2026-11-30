@@ -627,7 +627,7 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
    3) COLOURS. The hero colour is taken automatically from your mockup image (or from the "accent" column, e.g. #3b82f6).
    4) LINKS. On your landing page the "View case study" button links to project.html?slug=<slug>.
    ===================================================================================== */
-var CFG={SUPABASE_URL:'https://vdfelauxvgwzfptdeizx.supabase.co',SUPABASE_ANON_KEY:'sb_publishable_IZ19idtBF-D6tsPejWaSSw_ZldGCpCq',TABLE:'projects',
+var CFG={SUPABASE_URL:'https://ksdfircephlwgayamvdk.supabase.co',SUPABASE_ANON_KEY:'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz',TABLE:'projects',
   EMAIL:'hello@yourdomain.com',HOME:'index.html#work',PAGE:'project.html'};
 
 var SAMPLE=[
@@ -690,12 +690,12 @@ function tintBest(list){ /* colour of the main screen first; if that image is ne
     r.forEach(function(c){if(c&&(!best||c[1]>best[1]))best=c});return best})}
 
 /* ---------- data ---------- */
-var live=CFG.SUPABASE_URL.indexOf('YOUR-')<0;
+var live=CFG.SUPABASE_URL.indexOf('YOUR-')<0,fromDb=false;
 function getList(){
   if(!live)return Promise.resolve(SAMPLE);
   var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},3500);
   return fetch(CFG.SUPABASE_URL+'/rest/v1/'+CFG.TABLE+'?published=eq.true&order=position.asc&select=*',{signal:ctl&&ctl.signal,headers:{apikey:CFG.SUPABASE_ANON_KEY}})
-    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){clearTimeout(tm);try{localStorage.setItem('cs_projects_v1',JSON.stringify(rows))}catch(e){}return rows})
+    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){clearTimeout(tm);fromDb=true;try{localStorage.setItem('cs_projects_v1',JSON.stringify(rows))}catch(e){}return rows})
     .catch(function(){var c=null;try{c=JSON.parse(localStorage.getItem('cs_projects_v1')||'null')}catch(e){}return c||SAMPLE});
 }
 
@@ -1064,7 +1064,7 @@ function tesHTML(T,sub,stageHead){
   return o+'</article>';
 }
 function processHTML(p){
-  var demo=!live,pr=p.process;if(typeof pr==='string'){try{pr=JSON.parse(pr)}catch(e){pr=null}}pr=pr||{};
+  var demo=!fromDb,pr=p.process;if(typeof pr==='string'){try{pr=JSON.parse(pr)}catch(e){pr=null}}pr=pr||{};
   var E=demo?Object.assign({},DT_EMP,pr.empathize||{}):(pr.empathize&&typeof pr.empathize==='object'?pr.empathize:null);
   if(E&&!Object.keys(E).length)E=null;
   var D=demo?Object.assign({},DT_DEF,pr.define||{}):(pr.define&&typeof pr.define==='object'?pr.define:null);
