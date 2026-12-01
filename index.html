@@ -7044,7 +7044,7 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
       })();
     })();
   </script>
-  <script>
+  <script type="text/plain" data-dyn="screens">
     /* ===== Screens carousel + project viewer ===== */
     (function () {
       /* ---------- EDIT YOUR PROJECTS HERE ----------
@@ -7267,7 +7267,7 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
     })();
 
   </script>
-  <script>
+  <script type="text/plain" data-dyn="flow">
     /* ===== Screens carousel: seamless endless flow ===== */
     (function () {
       var track = document.getElementById('sxtrack');
@@ -7660,7 +7660,8 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
     collect(); requestAnimationFrame(tick);
   })();
 </script>
-    <script>
+
+    <script type="text/plain" data-dyn="gallery">
     /* ===== Gallery: tabs, edge-in rows, depth fade, tilt, lightbox ===== */
     (function () {
       var sec = document.getElementById('gallery'); if (!sec) return;
@@ -8249,6 +8250,63 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
   }
   fetch(URL_ + '/rest/v1/projects?published=eq.true&order=position.asc&select=slug,title,category,summary,type,accent,desktop_image,mobile_images', { headers: { apikey: KEY } })
     .then(function (r) { if (!r.ok) throw 0; return r.json() }).then(paint).catch(function () { /* keep the built-in cards */ });
+})();
+</script>
+<!-- ===== PASTE THIS WHOLE BLOCK in index.html, just above the closing </body> tag (after the cards snippet) ===== -->
+<script>
+/* Home page content from your dashboard: "Project screens" carousel + "Work, moments & people" gallery.
+   Needs the three <script type="text/plain" data-dyn="..."> changes described in the instructions. */
+(function () {
+  var URL_ = 'https://ksdfircephlwgayamvdk.supabase.co';   // ◄ EDIT: your Project URL
+  var KEY = 'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz';                     // ◄ EDIT: your publishable key
+
+  function get(q) {
+    if (URL_.indexOf('YOUR-') > -1) return Promise.resolve(null);
+    var f = fetch(URL_ + '/rest/v1/' + q, { headers: { apikey: KEY } }).then(function (r) { if (!r.ok) throw 0; return r.json() });
+    return Promise.race([f, new Promise(function (_, no) { setTimeout(no, 6000) })]).catch(function () { return null });
+  }
+  function url(u) { u = String(u || '').trim(); return /^(https?:\/\/|\/|[\w.-]+\/|data:image\/)/i.test(u) ? u : '' }
+  function arr(v) { if (typeof v === 'string') { try { v = JSON.parse(v) } catch (e) { v = [] } } return Array.isArray(v) ? v : [] }
+  function run(name, patch) {
+    var src = document.querySelector('script[type="text/plain"][data-dyn="' + name + '"]'); if (!src) return;
+    var code = src.textContent; try { if (patch) code = patch(code) } catch (e) { }
+    var s = document.createElement('script'); s.text = code; document.body.appendChild(s);
+  }
+  function hide(id) { var e = document.getElementById(id); if (e) e.style.display = 'none' }
+
+  Promise.all([
+    get('screens?published=eq.true&order=position.asc&select=*'),
+    get('gallery_items?published=eq.true&order=position.asc&select=*')
+  ]).then(function (res) {
+    var sc = res[0], gl = res[1];
+
+    /* ---- carousel ---- */
+    if (sc && sc.length) {
+      window.__DB_SCREENS = sc.map(function (r) {
+        return {
+          title: r.title || '', cat: r.cat || '', year: r.year || '', desc: r.description || '', role: r.role || '', time: r.timeline || '', tools: r.tools || '',
+          tags: arr(r.tags), link: r.project_slug ? 'project.html?slug=' + encodeURIComponent(r.project_slug) : (r.link || '#'),
+          images: arr(r.images).map(url).filter(Boolean), slides: r.slides || 3, fit: r.fit === 'cover' ? 'cover' : 'contain'
+        };
+      });
+    }
+    if (sc && !sc.length) hide('screens');
+    else { run('screens', function (c) { return c.replace('var SCREENS = [', 'var SCREENS = window.__DB_SCREENS || ['); }); run('flow'); }
+
+    /* ---- gallery ---- */
+    if (gl && gl.length) {
+      var seen = {}, tabs = ['All'];
+      window.__DB_ITEMS = gl.filter(function (r) { return url(r.src) }).map(function (r) {
+        var cat = r.cat || 'Designs'; if (!seen[cat]) { seen[cat] = 1; tabs.push(cat) }
+        var it = { cat: cat, title: r.title || '', note: r.note || '', src: url(r.src) };
+        if (/^\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(String(r.ratio || ''))) it.r = String(r.ratio).replace(/\s/g, '');
+        return it;
+      });
+      window.__DB_TABS = tabs;
+    }
+    if (gl && !gl.length) hide('gallery');
+    else run('gallery', function (c) { return c.replace('var TABS = [', 'var TABS = window.__DB_TABS || [').replace('var ITEMS = [', 'var ITEMS = window.__DB_ITEMS || ['); });
+  });
 })();
 </script>
 </body>
