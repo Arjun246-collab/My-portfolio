@@ -8252,8 +8252,9 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
     .then(function (r) { if (!r.ok) throw 0; return r.json() }).then(paint).catch(function () { /* keep the built-in cards */ });
 })();
 </script>
-<!-- ===== PASTE THIS WHOLE BLOCK in index.html, just above the closing </body> tag (after the cards snippet) ===== -->
 <script>
+<!-- ===== PASTE THIS WHOLE BLOCK in index.html, just above the closing </body> tag (after the cards snippet) ===== -->
+
 /* Home page content from your dashboard: "Project screens" carousel + "Work, moments & people" gallery.
    Needs the three <script type="text/plain" data-dyn="..."> changes described in the instructions. */
 (function () {

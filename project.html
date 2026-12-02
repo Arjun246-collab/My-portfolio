@@ -30,7 +30,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 [data-theme="light"] .cs-theme .m{display:block}[data-theme="light"] .cs-theme .s{display:none}
 
 /* page transition cover (colour comes from the card you clicked) */
-.cs-cover{position:fixed;inset:0;z-index:3000;background:var(--page);transition:transform .95s cubic-bezier(.76,0,.24,1)}
+.cs-cover{position:fixed;inset:0;z-index:3000;background:var(--page);transition:transform .5s cubic-bezier(.76,0,.24,1)}
 .cs-cover.up{transform:translateY(-100%)}
 .cs-cover.down{animation:csDown .6s cubic-bezier(.76,0,.24,1) both}
 @keyframes csDown{from{transform:translateY(100%)}to{transform:none}}
@@ -46,8 +46,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 .cs-title h1{font-weight:600;font-size:clamp(2.6rem,8.4vw,7.6rem);line-height:.96;letter-spacing:-.05em}
 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
 .w>span{display:inline-block;transform:translateY(110%)}
-.cs-in .w>span{animation:csRise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms + 250ms)}
-.cs-kicker{opacity:0}.cs-in .cs-kicker{animation:csFade .8s ease .1s both}
+.cs-in .w>span{animation:csRise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*50ms + 60ms)}
+.cs-kicker{opacity:0}.cs-in .cs-kicker{animation:csFade .5s ease .05s both}
 @keyframes csRise{from{transform:translateY(110%)}to{transform:none}}
 @keyframes csFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
@@ -59,7 +59,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .cs-pa{left:calc(50% + var(--s,0)*min(22vw,31vh));bottom:-6vh;width:clamp(150px,min(26vw,36vh),300px);transform:translate3d(-50%,calc(((1 - var(--m))*34vh - var(--n)*20vh)*var(--k,1)),0) rotate(calc(var(--r,0)*1deg*(.5 + (1 - var(--m)))))}
 .cs-pa.c{width:clamp(170px,min(29vw,40vh),330px)}
 .cs-dev-in,.cs-ph-in{opacity:0}
-.cs-in .cs-dev-in,.cs-in .cs-ph-in{animation:csUp 1s cubic-bezier(.2,.8,.2,1) var(--d,.35s) both}
+.cs-in .cs-dev-in,.cs-in .cs-ph-in{animation:csUp .65s cubic-bezier(.2,.8,.2,1) calc(var(--d,.35s)*.3) both}
 @keyframes csUp{from{opacity:0;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
 .cs-browser{overflow:hidden;border-radius:clamp(10px,1.6vw,18px);background:#17181c;border:1px solid rgba(255,255,255,.16);box-shadow:0 50px 90px -30px rgba(0,0,0,.55)}
 .cs-chrome{display:flex;align-items:center;gap:6px;height:clamp(22px,2.6vw,32px);padding:0 12px;background:#202126}
@@ -810,12 +810,24 @@ function initGallery(p){
     '<div class="cg-vs" id="cvS"><button class="cg-vn p" id="cvP" type="button" aria-label="Previous screen">'+IC_L+'</button><div class="cg-vm" id="cvM"></div><button class="cg-vn n" id="cvN" type="button" aria-label="Next screen">'+IC_R+'</button></div>';
   document.body.appendChild(V);
   var vm=$('cvM'),opener=null,busy=false;
+    /* FIX: pictures with no fixed size (an SVG that only has a viewBox) collapse to 0x0 in the viewer.
+     If that happens, give the picture a size from its own shape (or the project's screen shape). */
+  function sizeFix(im){
+    var r=im.getBoundingClientRect();if(r.width>2&&r.height>2)return;
+    var s=$('cvS'),cs=getComputedStyle(s),q=String(AR).split('/'),
+        ar=(im.naturalWidth&&im.naturalHeight)?im.naturalWidth/im.naturalHeight:(parseFloat(q[0])/(parseFloat(q[1])||1)||.8),
+        aw=Math.min(s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),1180),
+        ah=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),
+        w=Math.max(80,Math.min(aw,ah*ar));
+    im.style.maxWidth='none';im.style.maxHeight='none';im.style.width=Math.round(w)+'px';im.style.height=Math.round(w/ar)+'px';
+  }
   function fillViewer(i){
     cur=i;var o=G[i];
     vm.className='cg-vm'+(o.src?'':' ph');vm.style.setProperty('--ar',AR);
     vm.innerHTML=o.src?'<img src="'+esc(o.src)+'" alt="'+esc(o.title)+'" draggable="false">':'<div class="cs-sk"><i style="width:40%"></i><b></b><i></i><i style="width:70%"></i><i style="width:55%"></i></div>';
     $('cvC').textContent='Screen '+pad2(i+1)+' / '+pad2(n);$('cvT').textContent=o.title;
     $('cvP').disabled=i===0;$('cvN').disabled=i===n-1;
+        var vi=vm.querySelector('img');if(vi){if(vi.complete)sizeFix(vi);vi.addEventListener('load',function(){sizeFix(vi)})}
     [i-1,i+1].forEach(function(k){if(G[k]&&G[k].src){var im=new Image();im.src=G[k].src}});
   }
   function cardRect(i){var el=items[i].querySelector('img,.cs-sk,.cg-card');return el.getBoundingClientRect()}
@@ -1163,9 +1175,18 @@ function leave(href,bg){ /* colour wipe up from the bottom, then open the next p
   var c=document.createElement('div');c.className='cs-cover down';c.style.background=bg||'var(--page)';document.body.appendChild(c);
   setTimeout(function(){location.href=href},620)}
 
-getList().then(function(list){
-  list=(Array.isArray(list)?list:SAMPLE).filter(function(x){return x&&x.slug});
-  var slug=new URLSearchParams(location.search).get('slug'),p=list.filter(function(x){return x.slug===slug})[0]||(slug?null:list[0]);
+/* ---------- load: show the page at once from the saved copy, then check for newer content ---------- */
+var SLUG=new URLSearchParams(location.search).get('slug'),CK='cs_p_'+(SLUG||'_first');
+function readCache(){try{return JSON.parse(localStorage.getItem(CK)||'null')}catch(e){return null}}
+function fetchOne(){
+  if(!live)return Promise.resolve({ok:false,rows:null});
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},3500);
+  var q=CFG.SUPABASE_URL+'/rest/v1/'+CFG.TABLE+'?published=eq.true&select=*'+(SLUG?'&slug=eq.'+encodeURIComponent(SLUG)+'&limit=1':'&order=position.asc&limit=1');
+  return fetch(q,{signal:ctl&&ctl.signal,headers:{apikey:CFG.SUPABASE_ANON_KEY}})
+    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){clearTimeout(tm);return {ok:true,rows:rows}})
+    .catch(function(){clearTimeout(tm);return {ok:false,rows:null}});
+}
+function showProject(p){
   if(!p){$('h1').innerHTML='Project not found';$('body').innerHTML='<div class="cs-wrap"><div class="cs-end"><p>This case study does not exist (yet).</p><a class="cs-live" style="margin:0" href="'+CFG.HOME+'">Back to projects</a></div></div>';return start(null)}
   document.title=p.title+' – Case study';
   $('kicker').textContent=[p.category].filter(Boolean).join(' · ');
@@ -1173,19 +1194,37 @@ getList().then(function(list){
   $('mock').innerHTML=mockups(p);
   fit();addEventListener('resize',fit);
   $('body').innerHTML=bodyHTML(p)+processHTML(p);initGallery(p);initProcess(p);
-  /* hero colour: accent column > colour of the mockup image > colour of the card you clicked > default gold */
+  /* hero colour: accent column > saved colour of this project > colour of the card you clicked > colour of the mockup image */
   var cardBg=null;try{cardBg=sessionStorage.getItem('cs_bg')}catch(e){}
-  var imgs=[p.desktop_image].concat(arr(p.mobile_images)).map(url).filter(Boolean).slice(0,4),img=imgs[0],ac=hexHsl(p.accent);
+  var imgs=[p.desktop_image].concat(arr(p.mobile_images)).map(url).filter(Boolean).slice(0,4),img=imgs[0],ac=hexHsl(p.accent),tk='cs_t_'+p.slug,ct=null;
+  try{ct=JSON.parse(localStorage.getItem(tk)||'null')}catch(e){}
   if(ac)applyGrad(grad(ac));
-  else if(cardBg&&!img){var m=/rgb\((\d+),\s*(\d+),\s*(\d+)/.exec(cardBg);$('stage').style.setProperty('--cs-bg',cardBg);if(m)$('stage').style.setProperty('--cs-fg',hsl(+m[1],+m[2],+m[3])[2]>.55?'#14120d':'#fff')}
-  var ready=imgs.length&&!ac?Promise.race([tintBest(imgs).then(function(c){if(c)applyGrad(grad(c))}),new Promise(function(r){setTimeout(r,1100)})]):Promise.resolve();
-  ready.then(function(){start(p)});
-});
+  else if(ct&&ct.length===3)applyGrad(grad(ct));
+  else if(cardBg){var m=/rgb\((\d+),\s*(\d+),\s*(\d+)/.exec(cardBg);$('stage').style.setProperty('--cs-bg',cardBg);if(m)$('stage').style.setProperty('--cs-fg',hsl(+m[1],+m[2],+m[3])[2]>.55?'#14120d':'#fff')}
+  if(imgs.length&&!ac)tintBest(imgs).then(function(c){if(!c)return;try{localStorage.setItem(tk,JSON.stringify(c))}catch(e){}if(!ct)applyGrad(grad(c))});  /* never holds the page back */
+  start(p);
+}
+(function(){
+  var cached=live?readCache():null,shown=null;
+  if(cached){fromDb=true;shown=JSON.stringify(cached);showProject(cached)}
+  fetchOne().then(function(r){
+    var p=null;
+    if(r.ok){fromDb=true;p=(r.rows&&r.rows[0])||null;try{if(p)localStorage.setItem(CK,JSON.stringify(p));else localStorage.removeItem(CK)}catch(e){}}
+    else{
+      if(shown!==null)return;                                   /* offline: keep the saved copy */
+      p=SAMPLE.filter(function(x){return x.slug===SLUG})[0]||(SLUG?null:SAMPLE[0]);
+    }
+    if(shown===null){shown='x';showProject(p);return}
+    if(JSON.stringify(p)!==shown&&scrollY<80){                  /* content changed in the dashboard: refresh once, only if you have not scrolled */
+      var t=+sessionStorage.getItem('cs_rl')||0;if(Date.now()-t>15000){try{sessionStorage.setItem('cs_rl',Date.now())}catch(e){}location.reload()}
+    }
+  });
+})();
 
 function start(p){
   try{sessionStorage.removeItem('cs_bg')}catch(e){}
   var cover=$('cover'),figs=[].slice.call(document.querySelectorAll('.cs-fig')),stage=$('stage'),pin=$('pin');
-  requestAnimationFrame(function(){cover.classList.add('up');document.body.classList.add('cs-in');setTimeout(function(){cover.remove()},1100)});
+  requestAnimationFrame(function(){cover.classList.add('up');document.body.classList.add('cs-in');setTimeout(function(){cover.remove()},650)});
   if('IntersectionObserver' in window&&!reduce){
     document.documentElement.classList.add('cs-js');
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
