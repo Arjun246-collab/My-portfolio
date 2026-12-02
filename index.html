@@ -8310,6 +8310,28 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
   });
 })();
 </script>
+<!-- ===== PASTE THIS BLOCK in index.html, just above </body> (after the other snippets) =====
+     It starts loading a case study the moment you hover or touch its link, so the project page opens instantly. -->
+<script>
+(function () {
+  var U = 'https://ksdfircephlwgayamvdk.supabase.co';                 // ◄ your Project URL
+  var K = 'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz';          // ◄ your publishable key
+  var done = {};
+  function pre(e) {
+    var a = e.target.closest && e.target.closest('a[href*="project.html?slug="]'); if (!a) return;
+    var m = /slug=([^&#]+)/.exec(a.getAttribute('href')); if (!m) return;
+    var slug = decodeURIComponent(m[1]); if (done[slug]) return; done[slug] = 1;
+    fetch(U + '/rest/v1/projects?published=eq.true&select=*&slug=eq.' + encodeURIComponent(slug) + '&limit=1', { headers: { apikey: K } })
+      .then(function (r) { return r.ok ? r.json() : [] })
+      .then(function (rows) { if (rows[0]) try { localStorage.setItem('cs_p_' + slug, JSON.stringify(rows[0])) } catch (e) { } })
+      .catch(function () { delete done[slug] });
+  }
+  document.addEventListener('pointerover', pre, { passive: true });
+  document.addEventListener('pointerdown', pre, { passive: true });
+  document.addEventListener('touchstart', pre, { passive: true });
+  document.addEventListener('focusin', pre);
+})();
+</script>
 </body>
 
 </html>
