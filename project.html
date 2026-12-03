@@ -715,7 +715,7 @@ function mockups(p){
     return '<div class="cs-dev dv-lap dv-only"><div class="cs-dev-in"><div class="cs-lap"><div class="cs-lid">'+screen(p.desktop_image,alt,'d')+'</div><div class="cs-base"></div></div></div></div>';
   }
   /* WEB: the "device" column picks the frame, desktop_image is the screen */
-var dev='browser',main,cls;   /* Website / dashboard always uses the browser window */  if(dev==='laptop'||dev==='macbook'){
+var dev=String(p.device||'browser').toLowerCase().trim().replace(/[\s_]+/g,'-'),main,cls;  if(dev==='laptop'||dev==='macbook'){
     cls='dv-lap';main='<div class="cs-lap"><div class="cs-lid">'+screen(p.desktop_image,alt,'d')+'</div><div class="cs-base"></div></div>';
   }else if(dev==='tablet-portrait'||dev==='ipad-portrait'){
     cls='dv-tabp';main='<div class="cs-tab"><div class="cs-tabin">'+screen(p.desktop_image,alt,'tp')+'</div></div>';
