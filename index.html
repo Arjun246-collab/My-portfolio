@@ -8206,27 +8206,47 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
     })();
   </script>
   <!-- ===== PASTE THIS WHOLE BLOCK in index.html, just above the closing </body> tag ===== -->
+<!-- ===== REPLACE your whole old "cards" snippet (from its <style> line to its </script>) with this block ===== -->
 <style>
-  /* project cards fed from the database */
+  /* project cards fed from the database: the card mockup follows the "Mockup type" you pick in the dashboard */
   .scr.hasimg{padding:0;background:var(--pm-sc)}
-  .scr.hasimg img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-  .scr.phone.hasimg{border-radius:20px;border:3px solid rgba(0,0,0,.85)}
-  .pjmedia.apponly .scr.phone{right:auto;left:50%;bottom:-18%;width:34%;margin-left:-17%;transform:rotate(0)}
-  .pjcard:hover .pjmedia.apponly .scr.phone{transform:translateY(-4%)}
+  .scr.hasimg img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+  .scr.phone.hasimg{border:3px solid rgba(0,0,0,.85);border-radius:20px}
+
+  /* Laptop only: one desktop frame, centred, no phone */
+  .pjmedia.m-lap .scr.web{left:50%;top:12%;width:84%;height:auto;aspect-ratio:16/10;margin-left:-42%;transform:rotate(0)}
+  .pjmedia.m-lap .scr.phone{display:none}
+
+  /* Mobile app: one phone frame, centred, no desktop frame */
+  .pjmedia.m-app .scr.web{display:none}
+  .pjmedia.m-app .scr.phone{left:50%;right:auto;top:9%;bottom:auto;width:31%;margin-left:-15.5%;transform:rotate(0)}
+
+  /* Website / dashboard: desktop frame + phone (the original layout) - the frame follows a 16:10 screen so nothing is cut off */
+  .pjmedia.m-web .scr.web.hasimg{left:5%;top:12%;width:72%;height:auto;aspect-ratio:16/10}
+  .pjmedia.m-web.nophone .scr.web{left:50%;top:12%;width:84%;height:auto;aspect-ratio:16/10;margin-left:-42%;transform:rotate(0)}
+.pjmedia.m-web.nophone .scr.phone{display:none}
 </style>
 <script>
 (function () {
-  var URL_ = 'https://ksdfircephlwgayamvdk.supabase.co';   // ◄ EDIT: same Project URL as above
-  var KEY = 'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz';                     // ◄ EDIT: same publishable key
-  if (!URL_ || URL_.indexOf('YOUR-') > -1) return;
+  var URL_ = 'https://ksdfircephlwgayamvdk.supabase.co';
+  var KEY = 'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz';
+  if (URL_.indexOf('YOUR-') > -1) return;
   var grid = document.querySelector('.pjgrid'); if (!grid) return;
   function safe(u) { u = String(u || '').trim(); return /^\s*(javascript|vbscript):/i.test(u) || /^\s*data:(?!image\/)/i.test(u) ? '' : u }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
   function arr(v) { if (typeof v === 'string') { try { v = JSON.parse(v) } catch (e) { v = [] } } return Array.isArray(v) ? v : [] }
-  function shot(box, src, alt) { if (!box || !src) return false; box.classList.add('hasimg'); box.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">'; return true }
+  /* put the uploaded picture inside a frame; if the picture cannot load, the frame gets its original drawing back (never an empty box) */
+  function shot(box, src, alt) {
+    if (!box) return;
+    if (box.dataset.orig === undefined) box.dataset.orig = box.innerHTML;
+    if (!src) { box.classList.remove('hasimg'); box.innerHTML = box.dataset.orig; return }
+    var im = new Image(); im.alt = alt || ''; im.decoding = 'async'; im.draggable = false;
+    im.onerror = function () { box.classList.remove('hasimg'); box.innerHTML = box.dataset.orig };
+    im.src = src; box.classList.add('hasimg'); box.innerHTML = ''; box.appendChild(im);
+  }
   var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   function newCard(n) {
-    var a = document.createElement('article'); a.className = 'pjcard in pj' + (((n - 1) % 4) + 1);
+    var a = document.createElement('article'); a.className = 'pjcard pj' + (((n - 1) % 4) + 1);
     a.innerHTML = '<div class="pjmedia"><div class="scr web"></div><div class="scr phone"></div><a class="pjview" href="#">View case study ' + arrow + '</a></div><div class="pjbody"><div><div class="pjmeta"><b></b><span></span></div><h3 class="pjname"></h3><p class="pjdesc"></p></div></div>';
     grid.appendChild(a); return a;
   }
@@ -8236,11 +8256,15 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
     var used = {}, n = 0;
     rows.forEach(function (p) {
       n++; var card = existing[p.slug]; if (!card) { card = newCard(n); card.setAttribute('data-slug', p.slug) } used[p.slug] = 1;
-      var media = card.querySelector('.pjmedia'), web = card.querySelector('.scr.web'), ph = card.querySelector('.scr.phone'), phones = arr(p.mobile_images).map(safe).filter(Boolean), desk = safe(p.desktop_image), isApp = String(p.type || '').toLowerCase() === 'app';
-      if (isApp || !desk) { if (web) web.style.display = 'none'; if (media) media.classList.add('apponly') }
-      else { if (web) web.style.display = ''; if (media) media.classList.remove('apponly'); shot(web, desk, p.title) }
-      if (phones[0]) shot(ph, phones[0], p.title); else if (ph && (isApp || !desk)) ph.style.display = 'none';
-      if (p.accent && media) media.style.setProperty('--pm-bg', 'linear-gradient(140deg,' + p.accent + 'cc,' + p.accent + '55)');
+      var media = card.querySelector('.pjmedia'), web = card.querySelector('.scr.web'), ph = card.querySelector('.scr.phone');
+      var type = String(p.type || 'web').toLowerCase().trim(), mode = type === 'app' ? 'm-app' : type === 'laptop' ? 'm-lap' : 'm-web';
+      var phones = arr(p.mobile_images).map(safe).filter(Boolean), desk = safe(p.desktop_image);
+      media.classList.remove('m-app', 'm-lap', 'm-web'); media.classList.add(mode);
+      media.classList.toggle('nophone', mode === 'm-web' && !phones[0]);
+      if (mode === 'm-app') shot(ph, phones[0] || '', p.title);                       /* app: the first phone screen */
+      else if (mode === 'm-lap') shot(web, desk, p.title);                            /* laptop: the desktop screen only */
+      else { shot(web, desk, p.title); shot(ph, phones[0] || '', p.title) }          /* website: desktop + phone */
+      if (p.accent) media.style.setProperty('--pm-bg', 'linear-gradient(140deg,' + p.accent + 'cc,' + p.accent + '55)');
       var b = card.querySelector('.pjmeta b'), s = card.querySelector('.pjmeta span'), h = card.querySelector('.pjname'), d = card.querySelector('.pjdesc');
       if (b) b.textContent = (n < 10 ? '0' : '') + n; if (s && p.category) s.textContent = p.category; if (h && p.title) h.textContent = p.title; if (d && p.summary) d.textContent = p.summary;
       var a = card.querySelector('.pjview'); if (a) { a.setAttribute('href', 'project.html?slug=' + encodeURIComponent(p.slug)); a.onclick = function () { try { sessionStorage.setItem('cs_bg', getComputedStyle(media).backgroundImage) } catch (e) { } } }

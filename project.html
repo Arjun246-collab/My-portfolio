@@ -133,6 +133,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 
 /* ===== device frames for website projects ("device" column: browser | laptop | tablet | tablet-portrait) ===== */
 .cs-dev.dv-lap{width:min(960px,74vw,90vh);bottom:3vh}
+.cs-dev.dv-lap.dv-only{width:min(1060px,80vw,100vh);bottom:2vh}
 .cs-dev.dv-tab{width:min(780px,62vw,80vh);bottom:3vh}
 .cs-dev.dv-tabp{width:min(500px,46vw,62vh);bottom:3vh}
 .cs-dev.dv-tab+.cs-ph1{left:calc(50% + min(25vw,300px))}
@@ -150,6 +151,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .cs-scr.tp{aspect-ratio:3/4}
 @media (max-width:860px){
   .cs-dev.dv-lap{width:92vw}
+  .cs-dev.dv-lap.dv-only{width:96vw}
   .cs-dev.dv-tab{width:84vw}
   .cs-dev.dv-tabp{width:62vw}
   .cs-dev.dv-tab+.cs-ph1{left:calc(50% + 27vw)}
@@ -709,9 +711,11 @@ function mockups(p){
     if(m.length===2)return phone(m[0],alt,'cs-pa c',-.55,-4,1,.5)+phone(m[1],alt,'cs-pa c',.55,4,1.12,.65);
     return phone(m[0],alt,'cs-pa c',0,0,1,.45);
   }
+    if(String(p.type||'').toLowerCase().trim()==='laptop'){      /* LAPTOP: one big laptop, no phone */
+    return '<div class="cs-dev dv-lap dv-only"><div class="cs-dev-in"><div class="cs-lap"><div class="cs-lid">'+screen(p.desktop_image,alt,'d')+'</div><div class="cs-base"></div></div></div></div>';
+  }
   /* WEB: the "device" column picks the frame, desktop_image is the screen */
-  var dev=String(p.device||'browser').toLowerCase().trim().replace(/[\s_]+/g,'-'),main,cls;
-  if(dev==='laptop'||dev==='macbook'){
+var dev='browser',main,cls;   /* Website / dashboard always uses the browser window */  if(dev==='laptop'||dev==='macbook'){
     cls='dv-lap';main='<div class="cs-lap"><div class="cs-lid">'+screen(p.desktop_image,alt,'d')+'</div><div class="cs-base"></div></div>';
   }else if(dev==='tablet-portrait'||dev==='ipad-portrait'){
     cls='dv-tabp';main='<div class="cs-tab"><div class="cs-tabin">'+screen(p.desktop_image,alt,'tp')+'</div></div>';
