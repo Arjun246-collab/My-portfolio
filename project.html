@@ -596,6 +596,18 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
 .dt-cf:focus-visible{box-shadow:0 0 0 3px #c6a66b}
 .dt-cmp figcaption{font-weight:600;font-size:15px}.dt-cmp figcaption small{display:block;font-weight:400;opacity:.65;font-size:13px;margin-top:2px}
 .dt-cmph{font-size:13px;opacity:.6;margin:0 0 12px}
+/* before / after: smoother, flowing corners */
+@property --p{syntax:'<percentage>';inherits:true;initial-value:50%}
+.dt-cmp{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.dt-cf{border-radius:34px;corner-shape:squircle;transition:box-shadow .5s cubic-bezier(.22,1,.36,1),--p .45s cubic-bezier(.22,1,.36,1)}
+.dt-cf.drag{transition:box-shadow .5s cubic-bezier(.22,1,.36,1)}
+.dt-cf .lb{border-radius:99px;padding:7px 14px}
+.dt-cf .hd{width:3px;margin-left:-1.5px;border-radius:3px;background:linear-gradient(180deg,transparent,#fff 14%,#fff 86%,transparent)}
+.dt-cf .hd i{width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;corner-shape:round;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s}
+.dt-cf:hover .hd i,.dt-cf.drag .hd i{transform:scale(1.12)}
+.dt-cf.drag .hd i{transform:scale(.94)}
+@media(max-width:560px){.dt-cf{border-radius:28px}}
+@supports not (corner-shape:squircle){.dt-cf{border-radius:30px}}
 </style>
 </head>
 <body>
