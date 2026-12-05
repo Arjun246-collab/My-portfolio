@@ -8555,31 +8555,31 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
 
   /* ---------- festivals: shapes (repeat = more common), colours, motion, size ---------- */
   var F = {
-    christmas:{mode:'fall', size:[16,40], o:[.4,.7], dur:[16,28], sway:[24,70], rot:[40,160],
+    christmas:{mode:'fall', size:[16,40], o:[.28,.5], dur:[16,28], sway:[24,70], rot:[40,160],
       shapes:['flake','flake','flake','flake','flake','crystal','crystal','star4','star4','dot','dot','tree'],
       colors:['var(--ice1)','var(--ice2)','var(--ice1)','#c6a66b']},
-    newyear:{mode:'rise', size:[16,38], o:[.4,.7], dur:[14,24], sway:[10,36], rot:[30,120],
+    newyear:{mode:'rise', size:[16,38], o:[.28,.5], dur:[14,24], sway:[10,36], rot:[30,120],
       shapes:['star4','star4','star4','star5','ring','ring','dot','dot','dot'],
       colors:['#c6a66b','#e8d4a2','#f4efe4','#c6a66b']},
-    valentine:{mode:'rise', size:[18,41], o:[.4,.68], dur:[16,26], sway:[14,44], rot:[20,70],
+    valentine:{mode:'rise', size:[18,41], o:[.28,.5], dur:[16,26], sway:[14,44], rot:[20,70],
       shapes:['heart','heart','heart','heart','heart','dot','ring'],
       colors:['#e05a7a','#f08aa3','#c6a66b','#e05a7a']},
-    holi:{mode:'rise', size:[18,50], o:[.36,.6], dur:[15,26], sway:[16,52], rot:[20,90],
+    holi:{mode:'rise', size:[18,50], o:[.28,.5], dur:[15,26], sway:[16,52], rot:[20,90],
       shapes:['powder','splash','splash','splash','powder','dot','ring'],
       colors:['#e0449a','#ff8a2b','#27b5a6','#7b5be0','#f2c61f','#3b9dff']},
-    diwali:{mode:'rise', size:[18,41], o:[.4,.7], dur:[16,28], sway:[14,46], rot:[30,110],
+    diwali:{mode:'rise', size:[18,41], o:[.28,.5], dur:[16,28], sway:[14,46], rot:[30,110],
       shapes:['marigold','marigold','marigold','lotus','star4','star4','dot','ring'],
       colors:['#ff9a2e','#f4b942','#c6a66b','#e0653a']},
-    easter:{mode:'rise', size:[18,41], o:[.4,.68], dur:[17,28], sway:[12,40], rot:[20,70],
+    easter:{mode:'rise', size:[18,41], o:[.28,.5], dur:[17,28], sway:[12,40], rot:[20,70],
       shapes:['egg','egg','egg','tulip','tulip','blossom','blossom','dot'],
       colors:['#f4a6c0','#9fd8c3','#f3d56b','#b6a4ee','#8fc6f0']},
-    eid:{mode:'rise', size:[18,41], o:[.4,.7], dur:[17,28], sway:[10,36], rot:[20,80],
+    eid:{mode:'rise', size:[18,41], o:[.28,.5], dur:[17,28], sway:[10,36], rot:[20,80],
       shapes:['crescent','crescent','crescent','star5','star5','star4','dot','ring'],
       colors:['#c6a66b','#e8d4a2','#4fc3b0','#f4efe4']},
-    lunar:{mode:'fall', size:[18,41], o:[.4,.7], dur:[17,28], sway:[14,50], rot:[30,120],
+    lunar:{mode:'fall', size:[18,41], o:[.28,.5], dur:[17,28], sway:[14,50], rot:[30,120],
       shapes:['blossom','blossom','blossom','coin','coin','star4','dot'],
       colors:['#e0433a','#f2c14e','#c6a66b','#e0433a']},
-    halloween:{mode:'rise', size:[21,46], o:[.4,.68], dur:[15,26], sway:[16,52], rot:[20,80],
+    halloween:{mode:'rise', size:[21,46], o:[.28,.5], dur:[15,26], sway:[16,52], rot:[20,80],
       shapes:['pumpkin','pumpkin','bat','bat','bat','ghost','ghost','dot'],
       colors:['#ff8a1f','#9b6bff','#ff8a1f','#c9c2d6']}
   };
@@ -8635,15 +8635,15 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
   /* depth: small = far (soft, slow, faint), big = near (crisp, bolder, quicker) */
   parts.forEach(function(el,i){
     var shape=c.shapes[i%c.shapes.length], t=Math.pow(Math.random(),1.25), sg=Math.random()<.5?-1:1,
-        size=c.size[0]*1.1+(c.size[1]*1.45-c.size[0]*1.1)*t,
-        dur=c.dur[1]-(c.dur[1]-c.dur[0])*t*.85,
-        op=Math.min(.95,c.o[0]+(c.o[1]-c.o[0])*t+.18);
+        size=(parseFloat(el.style.width)||c.size[0])*(.8+.2*t),   /* same size as your normal icons */
+        dur=c.dur[1]-(c.dur[1]-c.dur[0])*t*.6,
+        op=c.o[0]+(c.o[1]-c.o[0])*t;
     el.className='fxp fest'+(c.mode==='fall'?' fall':'');
     el.innerHTML='<svg viewBox="0 0 24 24">'+G[shape]+'</svg>';
     el.style.left=(Math.random()*96+1).toFixed(1)+'vw';
     el.style.width=el.style.height=size.toFixed(0)+'px';
     el.style.color=c.colors[i%c.colors.length];
-    el.style.filter=t<.28?'blur(1px)':'none';
+    el.style.filter=t<.2?'blur(.6px)':'none';
     el.style.setProperty('--o',op.toFixed(2));
     el.style.setProperty('--sw',(sg*r(c.sway)*(.6+t)).toFixed(0)+'px');
     el.style.setProperty('--rot',(sg*r(c.rot)).toFixed(0)+'deg');
