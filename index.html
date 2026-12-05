@@ -8496,7 +8496,7 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
   /* depth: small = far (soft, slow, faint), big = near (crisp, bolder, quicker) */
   parts.forEach(function(el,i){
     var shape=c.shapes[i%c.shapes.length], t=Math.pow(Math.random(),1.25), sg=Math.random()<.5?-1:1,
-        size=(parseFloat(el.style.width)||c.size[0])*1*(.85+.15*t),   /* same size as your normal icons */
+        size=(parseFloat(el.style.width)||c.size[0])*(.8+.2*t),   /* same size as your normal icons */
         dur=c.dur[1]-(c.dur[1]-c.dur[0])*t*.6,
         op=c.o[0]+(c.o[1]-c.o[0])*t;
     el.className='fxp fest'+(c.mode==='fall'?' fall':'');
