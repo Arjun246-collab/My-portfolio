@@ -8493,6 +8493,176 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
   document.documentElement.setAttribute('data-festival',key);
 })();
 </script>
+<!-- ===== FESTIVAL BACKGROUND: paste this block in index.html just above </body> ===== -->
+<style>
+  /* snow-style fall (the normal icons rise; festival items that "fall" use this) */
+  .fxp.fall{top:-60px;bottom:auto;animation-name:fxfall}
+  @keyframes fxfall{
+    0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+    10%{opacity:var(--o)}
+    50%{transform:translate3d(var(--sw),55vh,0) rotate(calc(var(--rot)*.5))}
+    90%{opacity:var(--o)}
+    100%{transform:translate3d(calc(var(--sw)*-.6),115vh,0) rotate(var(--rot));opacity:0}
+  }
+  /* theme-aware ice colours (Christmas) */
+  :root{--ice1:#d6eaff;--ice2:#ffffff}
+  :root[data-theme="light"]{--ice1:#6a97c7;--ice2:#93b2d3}
+  .fxp.fest svg{stroke-width:1.5;animation:fxtw var(--tw,4s) ease-in-out infinite alternate}
+  .fxp.fest.sf svg{fill:currentColor;fill-opacity:.16}
+  .fxp.far{filter:blur(.7px)}
+  @keyframes fxtw{from{transform:scale(.86)}to{transform:scale(1.1)}}
+  /* small greeting pill (top centre) */
+  .fwish{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;z-index:60;pointer-events:none;display:flex;align-items:center;gap:9px;
+    padding:8px 16px 8px 12px;border-radius:99px;font-size:13px;font-weight:500;line-height:1;font-family:inherit;letter-spacing:.02em;color:var(--pfg,#f2f2f2);white-space:nowrap;
+    background:rgba(128,128,128,.16);border:1px solid rgba(128,128,128,.3);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+    box-shadow:0 8px 24px -10px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,-14px) scale(.96);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+  .fwish.in{opacity:1;transform:translate(-50%,0) scale(1)}
+  .fwish svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--wc,currentColor);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:fxtw 2.4s ease-in-out infinite alternate}
+  @media(max-width:860px){.fwish{font-size:12px;padding:7px 14px 7px 10px}}
+</style>
+<script>
+/* Seasonal background. Normal days: nothing changes (your design-tool icons stay).
+   Festival days: the same floating particles turn into simple festival shapes.
+   Preview any time:  index.html?festival=christmas   (or newyear, valentine, holi, diwali,
+   easter, eid, lunar, halloween)   |   index.html?festival=off  forces the normal look. */
+(function () {
+  var host = document.getElementById('fx'); if (!host) return;
+  var parts = [].slice.call(host.querySelectorAll('.fxp')); if (!parts.length) return;
+
+  /* ---------- shapes (24x24, same thin-line style as your icons) ---------- */
+  var G = {
+    flake:'<path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.6 4.4L12 6.8l2.4-2.4M9.6 19.6L12 17.2l2.4 2.4M4.6 9.4l3.3.8-.9 3.2M19.4 14.6l-3.3-.8.9-3.2M4.6 14.6l3.3-.8-.9-3.2M19.4 9.4l-3.3.8.9 3.2"/>',
+    crystal:'<path d="M12 3l7 6.5v5L12 21l-7-6.5v-5z"/><path d="M12 3v18M5 9.5l14 5M19 9.5l-14 5"/>',
+    star4:'<path d="M12 3c.6 4.8 2.7 6.9 8 9-5.3 2.1-7.4 4.2-8 9-.6-4.8-2.7-6.9-8-9 5.3-2.1 7.4-4.2 8-9z"/>',
+    star5:'<path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/>',
+    dot:'<circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/>',
+    ring:'<circle cx="12" cy="12" r="6"/>',
+    tree:'<path d="M12 3l5 6h-3l4 5h-4l3 4H7l3-4H6l4-5H7z"/><path d="M12 18v3"/>',
+    heart:'<path d="M12 20.5C5 15.5 3 11.5 3 8.7 3 6.2 5 4.5 7.2 4.5c1.9 0 3.5 1.1 4.8 3 1.3-1.9 2.9-3 4.8-3C19 4.5 21 6.2 21 8.7c0 2.8-2 6.8-9 11.8z"/>',
+    crescent:'<path d="M19 14.5A8 8 0 1 1 10 4a6.5 6.5 0 0 0 9 10.5z"/>',
+    marigold:'<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="5.6" r="2.8"/><circle cx="12" cy="18.4" r="2.8"/><circle cx="5.6" cy="12" r="2.8"/><circle cx="18.4" cy="12" r="2.8"/><circle cx="7.5" cy="7.5" r="2.3"/><circle cx="16.5" cy="7.5" r="2.3"/><circle cx="7.5" cy="16.5" r="2.3"/><circle cx="16.5" cy="16.5" r="2.3"/>',
+    lotus:'<path d="M12 4c2.5 2.8 2.5 7 0 10-2.5-3-2.5-7.2 0-10zM12 14c-1-3.5-4-5.5-8-5.5 0 4 2.5 6.5 8 5.5zM12 14c1-3.5 4-5.5 8-5.5 0 4-2.5 6.5-8 5.5z"/><path d="M6 19h12"/>',
+    powder:'<circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"/><circle cx="5" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="8" r="2" fill="currentColor" stroke="none"/><circle cx="17.5" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="6" cy="18" r="2.2" fill="currentColor" stroke="none"/>',
+    splash:'<circle cx="12" cy="12" r="7.5" fill="currentColor" stroke="none" opacity=".85"/>',
+    egg:'<path d="M12 3c-3.6 0-6.5 6-6.5 10.5a6.5 6.5 0 0 0 13 0C18.5 9 15.6 3 12 3z"/><path d="M6 13.500l3-2 3 2 3-2 3 2"/>',
+    tulip:'<path d="M12 21v-8M7 6c0 4 2 7 5 7s5-3 5-7l-2.5 2L12 4 9.5 8z"/><path d="M12 17c-2.5 0-4-1-5-3M12 17c2.5 0 4-1 5-3"/>',
+    blossom:'<circle cx="12" cy="12" r="2"/><circle cx="12" cy="5.8" r="3.2"/><circle cx="17.9" cy="10.1" r="3.2"/><circle cx="15.6" cy="17.1" r="3.2"/><circle cx="8.4" cy="17.1" r="3.2"/><circle cx="6.1" cy="10.1" r="3.2"/>',
+    coin:'<circle cx="12" cy="12" r="8.5"/><rect x="9" y="9" width="6" height="6" rx="1"/>',
+    pumpkin:'<path d="M12 7c-5 0-8 3-8 6.500S7 20 12 20s8-3 8-6.500S17 7 12 7z"/><path d="M12 7V4M9 8.500c-1.5 2.5-1.5 8 0 10.500M15 8.500c1.5 2.5 1.5 8 0 10.5"/>',
+    bat:'<path d="M12 9c.9 0 1.5-.7 1.9-2l.9 2c2-.5 4.5.3 7.2 3.2-2-.6-3.6.1-4.6 1.6-.8-.8-1.9-.9-2.8 0L12 16l-2.6-2.200c-.9-.9-2-.8-2.8 0C5.6 12.3 4 11.6 2 12.2 4.7 9.3 7.2 8.5 9.2 9l.9-2c.4 1.3 1 2 1.9 2z"/>',
+    ghost:'<path d="M5 20V11a7 7 0 0 1 14 0v9l-2.3-1.800L14.3 20 12 18.2 9.7 20l-2.4-1.800z"/><circle cx="9.5" cy="11" r=".9" fill="currentColor"/><circle cx="14.5" cy="11" r=".9" fill="currentColor"/>'
+  };
+
+  /* ---------- festivals: shapes (repeat = more common), colours, motion, size ---------- */
+  var F = {
+    christmas:{mode:'fall', size:[16,40], o:[.4,.7], dur:[16,28], sway:[24,70], rot:[40,160],
+      shapes:['flake','flake','flake','flake','flake','crystal','crystal','star4','star4','dot','dot','tree'],
+      colors:['var(--ice1)','var(--ice2)','var(--ice1)','#c6a66b']},
+    newyear:{mode:'rise', size:[16,38], o:[.4,.7], dur:[14,24], sway:[10,36], rot:[30,120],
+      shapes:['star4','star4','star4','star5','ring','ring','dot','dot','dot'],
+      colors:['#c6a66b','#e8d4a2','#f4efe4','#c6a66b']},
+    valentine:{mode:'rise', size:[18,41], o:[.4,.68], dur:[16,26], sway:[14,44], rot:[20,70],
+      shapes:['heart','heart','heart','heart','heart','dot','ring'],
+      colors:['#e05a7a','#f08aa3','#c6a66b','#e05a7a']},
+    holi:{mode:'rise', size:[18,50], o:[.36,.6], dur:[15,26], sway:[16,52], rot:[20,90],
+      shapes:['powder','splash','splash','splash','powder','dot','ring'],
+      colors:['#e0449a','#ff8a2b','#27b5a6','#7b5be0','#f2c61f','#3b9dff']},
+    diwali:{mode:'rise', size:[18,41], o:[.4,.7], dur:[16,28], sway:[14,46], rot:[30,110],
+      shapes:['marigold','marigold','marigold','lotus','star4','star4','dot','ring'],
+      colors:['#ff9a2e','#f4b942','#c6a66b','#e0653a']},
+    easter:{mode:'rise', size:[18,41], o:[.4,.68], dur:[17,28], sway:[12,40], rot:[20,70],
+      shapes:['egg','egg','egg','tulip','tulip','blossom','blossom','dot'],
+      colors:['#f4a6c0','#9fd8c3','#f3d56b','#b6a4ee','#8fc6f0']},
+    eid:{mode:'rise', size:[18,41], o:[.4,.7], dur:[17,28], sway:[10,36], rot:[20,80],
+      shapes:['crescent','crescent','crescent','star5','star5','star4','dot','ring'],
+      colors:['#c6a66b','#e8d4a2','#4fc3b0','#f4efe4']},
+    lunar:{mode:'fall', size:[18,41], o:[.4,.7], dur:[17,28], sway:[14,50], rot:[30,120],
+      shapes:['blossom','blossom','blossom','coin','coin','star4','dot'],
+      colors:['#e0433a','#f2c14e','#c6a66b','#e0433a']},
+    halloween:{mode:'rise', size:[21,46], o:[.4,.68], dur:[15,26], sway:[16,52], rot:[20,80],
+      shapes:['pumpkin','pumpkin','bat','bat','bat','ghost','ghost','dot'],
+      colors:['#ff8a1f','#9b6bff','#ff8a1f','#c9c2d6']}
+  };
+
+  var FILL={star4:1,star5:1,heart:1,tree:1,egg:1,pumpkin:1,ghost:1,bat:1,crescent:1,tulip:1,coin:1,crystal:1};
+  var WISH={christmas:['Merry Christmas','tree','#c6a66b'],newyear:['Happy New Year','star4','#c6a66b'],valentine:['Happy Valentine\u2019s Day','heart','#e05a7a'],
+    holi:['Happy Holi','powder','#e0449a'],diwali:['Happy Diwali','marigold','#ff9a2e'],easter:['Happy Easter','egg','#f4a6c0'],eid:['Eid Mubarak','crescent','#c6a66b'],
+    lunar:['Happy Lunar New Year','blossom','#e0433a'],halloween:['Happy Halloween','pumpkin','#ff8a1f']};
+
+  /* ---------- when each festival runs ---------- */
+  function d(y,m,dd){return new Date(y,m-1,dd)}
+  var DAY=864e5;
+  /* movable festivals: [festival day, days shown before, days shown after] — add future years here */
+  var MOVING = {
+    diwali:[[2026,11,8],[2027,10,29],[2028,10,17]],
+    holi:[[2027,3,22],[2028,3,11]],
+    easter:[[2026,4,5],[2027,3,28],[2028,4,16]],
+    eid:[[2027,3,10],[2028,2,27]],
+    lunar:[[2027,2,6],[2028,1,26]]
+  };
+  var SPAN = {diwali:[5,2], holi:[3,1], easter:[5,1], eid:[2,2], lunar:[4,6]};
+
+  /* admin setting (Landing page hero > Festival background): auto | off | a festival name */
+  var SUPABASE_URL='https://ksdfircephlwgayamvdk.supabase.co', SUPABASE_KEY='sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz', CK='fest_setting_v1';
+  function getSet(){try{return localStorage.getItem(CK)}catch(e){return null}}
+  function setSet(v){try{localStorage.setItem(CK,v)}catch(e){}}
+  function pick(now){
+    var q=(location.search.match(/[?&]festival=([a-z]+)/)||[])[1];
+    if(q) return q==='off'?null:(F[q]?q:null);
+    var st=getSet(); if(st&&st!=='auto') return st==='off'?null:(F[st]?st:null);
+    var m=now.getMonth()+1, day=now.getDate();
+    var t=d(now.getFullYear(),m,day).getTime(), k, i, s;
+    for(k in MOVING){ s=SPAN[k];
+      for(i=0;i<MOVING[k].length;i++){ var f=d.apply(null,MOVING[k][i]).getTime();
+        if(t>=f-s[0]*DAY && t<=f+s[1]*DAY) return k; } }
+    if(m===12&&day<=26) return 'christmas';
+    if((m===12&&day>=27)||(m===1&&day<=2)) return 'newyear';
+    if(m===2&&day>=7&&day<=14) return 'valentine';
+    if(m===10&&day>=24) return 'halloween';
+    return null;                       /* normal season: untouched default */
+  }
+
+  var key=pick(new Date());
+  if(!/[?&]festival=/.test(location.search)) try{
+    fetch(SUPABASE_URL+'/rest/v1/hero?id=eq.1&select=festival',{headers:{apikey:SUPABASE_KEY}}).then(function(r){return r.ok?r.json():null}).then(function(rows){
+      if(!rows||!rows[0]) return; var v=rows[0].festival||'auto';
+      if(v!==(getSet()||'auto')){ setSet(v); try{ if(!sessionStorage.getItem('fest_rl')){sessionStorage.setItem('fest_rl','1');location.reload()} }catch(e){} }
+    }).catch(function(){});
+  }catch(e){}
+  if(!key) return;
+  var c=F[key], n=parts.length;
+  function r(a){return a[0]+Math.random()*(a[1]-a[0])}
+  /* depth: small = far (soft, slow, faint), big = near (crisp, bolder, quicker) */
+  parts.forEach(function(el,i){
+    var shape=c.shapes[i%c.shapes.length], t=Math.pow(Math.random(),1.25), sg=Math.random()<.5?-1:1,
+        size=c.size[0]*1.1+(c.size[1]*1.45-c.size[0]*1.1)*t,
+        dur=c.dur[1]-(c.dur[1]-c.dur[0])*t*.85,
+        op=Math.min(.95,c.o[0]+(c.o[1]-c.o[0])*t+.18);
+    el.className='fxp fest'+(c.mode==='fall'?' fall':'');
+    el.innerHTML='<svg viewBox="0 0 24 24">'+G[shape]+'</svg>';
+    el.style.left=(Math.random()*96+1).toFixed(1)+'vw';
+    el.style.width=el.style.height=size.toFixed(0)+'px';
+    el.style.color=c.colors[i%c.colors.length];
+    el.style.filter=t<.28?'blur(1px)':'none';
+    el.style.setProperty('--o',op.toFixed(2));
+    el.style.setProperty('--sw',(sg*r(c.sway)*(.6+t)).toFixed(0)+'px');
+    el.style.setProperty('--rot',(sg*r(c.rot)).toFixed(0)+'deg');
+    el.style.animationDuration=dur.toFixed(1)+'s';
+    el.style.animationDelay=(-Math.random()*dur).toFixed(1)+'s';
+    var sv=el.firstChild; sv.style.setProperty('--tw',(2.5+Math.random()*3).toFixed(1)+'s'); sv.style.animationDelay=(-Math.random()*4).toFixed(1)+'s';
+  });
+  /* greeting pill: once per visit, fades away by itself */
+  (function(){
+    var w=WISH[key], preview=/[?&]festival=/.test(location.search); if(!w) return;
+    try{ if(!preview && sessionStorage.getItem('fest_wish_'+key)) return; sessionStorage.setItem('fest_wish_'+key,'1') }catch(e){}
+    var p=document.createElement('div'); p.className='fwish'; p.setAttribute('role','status'); p.style.setProperty('--wc',w[2]);
+    p.innerHTML='<svg viewBox="0 0 24 24">'+G[w[1]]+'</svg><span>'+w[0]+'</span>'; document.body.appendChild(p);
+    setTimeout(function(){p.classList.add('in')},1400);
+    setTimeout(function(){p.classList.remove('in');setTimeout(function(){p.remove()},900)},9500);
+  })();
+  document.documentElement.setAttribute('data-festival',key);
+})();
+</script>
 </body>
 
 </html>
