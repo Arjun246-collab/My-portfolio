@@ -8527,6 +8527,69 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
   document.documentElement.setAttribute('data-festival',key);
 })();
 </script>
+<!-- ===== FESTIVAL MASCOT: paste this block in index.html just BELOW the festival background block (still above </body>) ===== -->
+<style>
+  /* colour tint: eyes, happy arcs and a thin inner outline pick up the festival colour */
+  html[data-festival]{--ft:#c6a66b}
+  html[data-festival="christmas"]{--ft:#8fc8ff}
+  html[data-festival="newyear"]{--ft:#e4c27a}
+  html[data-festival="valentine"]{--ft:#ff6b8d}
+  html[data-festival="holi"]{--ft:#e0449a}
+  html[data-festival="diwali"]{--ft:#ff9a2e}
+  html[data-festival="easter"]{--ft:#f08fb4}
+  html[data-festival="eid"]{--ft:#3fbfa8}
+  html[data-festival="lunar"]{--ft:#ef4a3f}
+  html[data-festival="halloween"]{--ft:#ff8a1f}
+  html[data-festival] .face{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ft) 55%,transparent)}
+  html[data-festival] .eye{background:color-mix(in srgb,var(--ink) 58%,var(--ft))}
+  html[data-festival] .happy svg{stroke:color-mix(in srgb,var(--ink) 58%,var(--ft))}
+  /* a tiny glint in each eye (twinkles) */
+  html[data-festival] .eye{position:relative;overflow:visible}
+  html[data-festival] .eye::after{content:"";position:absolute;left:22%;top:16%;width:30%;height:22%;border-radius:50%;background:var(--face);opacity:.9;animation:fmGlint 3.2s ease-in-out infinite}
+  html[data-festival] .eyes.blink .eye::after,html[data-festival] .eyes.squint .eye::after{opacity:0}
+  @keyframes fmGlint{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.55);opacity:.45}}
+
+  /* festival eye shapes (the look changes, the face does not) */
+  html[data-festival="newyear"] .eye{width:17px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);border-radius:0}
+  html[data-festival="newyear"] .eye::after{display:none}
+  html[data-festival="eid"] .eye{width:15px;height:20px;border-radius:50%;-webkit-mask:radial-gradient(circle at 78% 46%,transparent 38%,#000 40%);mask:radial-gradient(circle at 78% 46%,transparent 38%,#000 40%)}
+  html[data-festival="eid"] .eye::after{display:none}
+  html[data-festival="halloween"] .eye:first-child{clip-path:polygon(0 30%,100% 0,100% 100%,0 100%);border-radius:3px}
+  html[data-festival="halloween"] .eye:nth-child(2){clip-path:polygon(0 0,100% 30%,100% 100%,0 100%);border-radius:3px}
+  html[data-festival="halloween"] .eye::after{display:none}
+  html[data-festival="easter"] .eye,html[data-festival="lunar"] .eye{width:15px;height:19px;border-radius:50%}
+  html[data-festival="holi"] .eye{animation:fmHoli 6s linear infinite}
+  @keyframes fmHoli{0%,100%{background:#e0449a}20%{background:#ff8a2b}40%{background:#f2c61f}60%{background:#27b5a6}80%{background:#7b5be0}}
+
+  /* little accessory on the head */
+  .fm-acc{position:absolute;pointer-events:none;z-index:2;width:28px;height:20px;overflow:visible;transform-origin:50% 100%}
+  .fm-acc svg{display:block;width:100%;height:100%;overflow:visible}
+  .fm-acc.hat{top:-13px;right:-1px;transform:rotate(13deg)}
+  .fm-acc.ears{top:-17px;left:50%;width:30px;height:22px;margin-left:-15px}
+  .fm-acc.top{top:-12px;right:3px;transform:rotate(10deg)}
+  .fm-acc.tl{top:-10px;left:4px}
+  @media(max-width:860px){.fm-acc{transform-origin:50% 100%}}
+</style>
+<script>
+(function () {
+  var key = document.documentElement.getAttribute('data-festival'); if (!key) return;
+  var face = document.getElementById('face'); if (!face) return;
+  var A = {
+    christmas: ['hat', '<svg viewBox="0 0 32 22"><path d="M4 18C6 8 13 2 22 3c-1.500 3 0 7 7 11 .4 2 .3 3 0 4z" fill="#e0433a"/><rect x="2" y="16" width="28" height="5" rx="2.500" fill="#f6f3ec"/><circle cx="25" cy="4.500" r="3.200" fill="#f6f3ec"/></svg>'],
+    newyear: ['hat', '<svg viewBox="0 0 32 22"><path d="M16 2l10 18H6z" fill="#c6a66b"/><path d="M11 12l10 0M13.500 7.500l5 0M8.500 16.500l15 0" stroke="#f6efe0" stroke-width="1.600" stroke-linecap="round"/><circle cx="16" cy="2.500" r="2.600" fill="#f6efe0"/></svg>'],
+    valentine: ['top', '<svg viewBox="0 0 32 22"><path d="M14 20C4 13 7 4 14 8c7-4 10 5 0 12z" fill="#ff5c7a"/><path d="M26 11c-3.500-2.500-5-6-1.500-5.500 2 .3 1.500 1.500 1.500 1.500s-.5-1.200 1.500-1.500c3.500-.5 2 3-1.500 5.500z" fill="#ff8fa3" transform="translate(1 -1)"/></svg>'],
+    holi: ['tl', '<svg viewBox="0 0 32 22"><circle cx="8" cy="12" r="4.200" fill="#e0449a"/><circle cx="17" cy="7" r="3.200" fill="#27b5a6"/><circle cx="23" cy="14" r="3.800" fill="#f2c61f"/><circle cx="14" cy="17" r="2" fill="#7b5be0"/><circle cx="28" cy="7" r="1.800" fill="#ff8a2b"/></svg>'],
+    diwali: ['top', '<svg viewBox="0 0 32 22"><g fill="#ff9a2e"><circle cx="16" cy="6" r="4"/><circle cx="16" cy="18" r="4"/><circle cx="10" cy="12" r="4"/><circle cx="22" cy="12" r="4"/><circle cx="11.800" cy="7.800" r="3.400"/><circle cx="20.200" cy="7.800" r="3.400"/><circle cx="11.800" cy="16.200" r="3.400"/><circle cx="20.200" cy="16.200" r="3.400"/></g><circle cx="16" cy="12" r="3.200" fill="#c9561d"/></svg>'],
+    easter: ['ears', '<svg viewBox="0 0 32 24"><g transform="rotate(-14 10 22)"><ellipse cx="10" cy="11" rx="4.200" ry="10" fill="#f6f3ec"/><ellipse cx="10" cy="12" rx="2" ry="6.800" fill="#f4a6c0"/></g><g transform="rotate(14 22 22)"><ellipse cx="22" cy="11" rx="4.200" ry="10" fill="#f6f3ec"/><ellipse cx="22" cy="12" rx="2" ry="6.800" fill="#f4a6c0"/></g></svg>'],
+    eid: ['top', '<svg viewBox="0 0 32 22"><path d="M22 18A9 9 0 1 1 15 3a7.200 7.200 0 0 0 7 15z" fill="#d9b66f"/><path d="M24.500 5l1 2.200 2.300.3-1.700 1.600.4 2.300-2-1.100-2 1.100.4-2.300-1.700-1.600 2.300-.3z" fill="#f2e3bd"/></svg>'],
+    lunar: ['top', '<svg viewBox="0 0 32 22"><g fill="#e0433a"><circle cx="16" cy="6" r="4.600"/><circle cx="23.500" cy="11.500" r="4.600"/><circle cx="20.600" cy="19" r="4.600"/><circle cx="11.400" cy="19" r="4.600"/><circle cx="8.500" cy="11.500" r="4.600"/></g><circle cx="16" cy="13" r="3" fill="#f2c14e"/></svg>'],
+    halloween: ['hat', '<svg viewBox="0 0 32 22"><path d="M16 1c1 5 3 9 5 13H11c2-3 4-8 5-13z" fill="#4b3a78"/><path d="M12.500 11.500h7l.6 2.500h-8.200z" fill="#ff8a1f"/><ellipse cx="16" cy="16.500" rx="13" ry="3.600" fill="#3a2d60"/></svg>']
+  };
+  var a = A[key]; if (!a) return;
+  var el = document.createElement('span'); el.className = 'fm-acc ' + a[0]; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = a[1].replace(/(\d)\.(\d)00/g, '$1.$2'); face.appendChild(el);
+})();
+</script>
 </body>
 
 </html>
