@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 
 <head>
-  <script>try{var t=localStorage.getItem('navTheme');if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';document.documentElement.setAttribute('data-theme',t);document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('theme');if(b)b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode')})}catch(e){}</script>
+  <script>try { var t = localStorage.getItem('navTheme'); if (t !== 'light' && t !== 'dark') t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t); document.addEventListener('DOMContentLoaded', function () { var b = document.getElementById('theme'); if (b) b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode') }) } catch (e) { }</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Arjun Krishna – UX/UI Designer</title>
@@ -4309,15 +4309,17 @@
         grid-template-columns: 1fr
       }
     }
-    /* background particles fade away while they pass over text */
-.fxp svg {
-  transition: opacity .45s ease
-}
 
-.fxp.gone svg {
-  opacity: 0
-}
-       /* ===== GALLERY (last section) ===== */
+    /* background particles fade away while they pass over text */
+    .fxp svg {
+      transition: opacity .45s ease
+    }
+
+    .fxp.gone svg {
+      opacity: 0
+    }
+
+    /* ===== GALLERY (last section) ===== */
     .ab {
       padding-bottom: clamp(56px, 8vw, 100px)
     }
@@ -4936,7 +4938,8 @@
         transform: none
       }
     }
-      /* ===== CONTACT (last section) · guide walks to the centre, lights the left, then the right, then vanishes ===== */
+
+    /* ===== CONTACT (last section) · guide walks to the centre, lights the left, then the right, then vanishes ===== */
     .gl {
       padding-bottom: clamp(40px, 6vw, 80px)
     }
@@ -5785,7 +5788,8 @@
 
       <div class="pjgrid">
         <!-- PROJECT 1 -->
-           <article class="pjcard pj1" data-slug="eit-academy">          <div class="pjmedia">
+        <article class="pjcard pj1" data-slug="eit-academy">
+          <div class="pjmedia">
             <div class="scr web"><i class="dots"><b></b><b></b><b></b></i><span class="sk"
                 style="width:30%"></span><span class="num">$12,480</span>
               <svg class="chart" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
@@ -6270,9 +6274,9 @@
 
         </article>
 
-          <div class="ab-line" aria-hidden="true">
-            <div class="ab-fill"></div>
-          </div>
+        <div class="ab-line" aria-hidden="true">
+          <div class="ab-fill"></div>
+        </div>
       </div>
 
       <div class="ab-exp">
@@ -6347,30 +6351,44 @@
 
     </div>
   </section>
-      <!-- ================= GALLERY (last section) ================= -->
+  <!-- ================= GALLERY (last section) ================= -->
   <section class="gl" id="gallery">
     <span class="gl-ring gl-r1" aria-hidden="true"></span><span class="gl-ring gl-r2" aria-hidden="true"></span>
     <div class="gl-wrap">
       <div class="gl-head gl-rv">
         <h2 class="gl-title">Work, moments <span>&amp; people</span></h2>
-        <p class="gl-lede">Designs I have shipped, products I have built and the people I have shared the journey with.</p>
+        <p class="gl-lede">Designs I have shipped, products I have built and the people I have shared the journey with.
+        </p>
       </div>
-      <div class="gl-tabs gl-rv" id="glTabs" role="tablist" aria-label="Gallery categories" style="transition-delay:.08s"><span class="gl-pill" aria-hidden="true"></span></div>
+      <div class="gl-tabs gl-rv" id="glTabs" role="tablist" aria-label="Gallery categories"
+        style="transition-delay:.08s"><span class="gl-pill" aria-hidden="true"></span></div>
     </div>
 
     <div class="gl-rows" id="glRows">
-      <div class="gl-row"><div class="gl-track"></div></div>
-      <div class="gl-row rev"><div class="gl-track"></div></div>
-      <div class="gl-row"><div class="gl-track"></div></div>
+      <div class="gl-row">
+        <div class="gl-track"></div>
+      </div>
+      <div class="gl-row rev">
+        <div class="gl-track"></div>
+      </div>
+      <div class="gl-row">
+        <div class="gl-track"></div>
+      </div>
     </div>
     <p class="gl-foot gl-rv">Hover to pause · Click any frame to open</p>
   </section>
 
   <div class="gl-lb" id="glLb" role="dialog" aria-modal="true" aria-label="Gallery viewer">
     <div class="gl-lbback" data-close></div>
-    <button class="gl-lbx" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-    <button class="gl-lbn prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
-    <button class="gl-lbn next" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+    <button class="gl-lbx" type="button" aria-label="Close"><svg viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg></button>
+    <button class="gl-lbn prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24">
+        <path d="M15 5l-7 7 7 7" />
+      </svg></button>
+    <button class="gl-lbn next" type="button" aria-label="Next"><svg viewBox="0 0 24 24">
+        <path d="M9 5l7 7-7 7" />
+      </svg></button>
     <figure class="gl-fig">
       <div class="gl-big"></div>
       <figcaption><span class="gl-cnt"></span><b></b><em></em></figcaption>
@@ -6378,7 +6396,7 @@
     </figure>
   </div>
   <!-- ================= /GALLERY ================= -->
-   <!-- ================= CONTACT (last section) ================= -->
+  <!-- ================= CONTACT (last section) ================= -->
   <section class="ct" id="contact">
     <div class="ct-wrap">
       <div class="ct-room" id="ctRoom">
@@ -6426,7 +6444,8 @@
                 </defs>
                 <rect x="39" y="0" width="12" height="12" rx="2" fill="url(#ctRimG)" />
                 <path d="M8 60C8 26 28 14 45 14C62 14 82 26 82 60Z" fill="url(#ctShade)" />
-                <path d="M19 52C21 36 31 25 43 21" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3" stroke-linecap="round" />
+                <path d="M19 52C21 36 31 25 43 21" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3"
+                  stroke-linecap="round" />
                 <ellipse cx="45" cy="60" rx="37" ry="6" fill="url(#ctRimG)" />
                 <ellipse class="ct-bulb" cx="45" cy="60.5" rx="27" ry="4.4" />
                 <ellipse class="ct-halo" cx="45" cy="64" rx="52" ry="20" fill="url(#ctHaloG)" />
@@ -6900,22 +6919,22 @@
     })();
 
     /* Projects: link every card to the case-study page (one page, project.html, serves all projects) */
-var CASE_PAGE = 'project.html';
-function caseUrl(slug) { return CASE_PAGE + '?slug=' + encodeURIComponent(slug); }
-function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } catch (e) { } }
-(function () {
-  [].slice.call(document.querySelectorAll('.pjcard[data-slug]')).forEach(function (card) {
-    var a = card.querySelector('.pjview'); if (!a) return;
-    a.setAttribute('href', caseUrl(card.getAttribute('data-slug')));
-    a.addEventListener('click', function () {
-      var m = card.querySelector('.pjmedia');
-      if (m) rememberBg(getComputedStyle(m).backgroundImage);
-    });
-  });
-  [].slice.call(document.querySelectorAll('.pjview[href="#"]')).forEach(function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); });
-  });
-})();
+    var CASE_PAGE = 'project.html';
+    function caseUrl(slug) { return CASE_PAGE + '?slug=' + encodeURIComponent(slug); }
+    function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } catch (e) { } }
+    (function () {
+      [].slice.call(document.querySelectorAll('.pjcard[data-slug]')).forEach(function (card) {
+        var a = card.querySelector('.pjview'); if (!a) return;
+        a.setAttribute('href', caseUrl(card.getAttribute('data-slug')));
+        a.addEventListener('click', function () {
+          var m = card.querySelector('.pjmedia');
+          if (m) rememberBg(getComputedStyle(m).backgroundImage);
+        });
+      });
+      [].slice.call(document.querySelectorAll('.pjview[href="#"]')).forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); });
+      });
+    })();
 
     /* Projects: the mockup background becomes a gradient mix taken from the image placed inside it.
        Use <img class="pjshot" src="..."> inside .pjmedia.
@@ -7586,83 +7605,83 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
     })();
   </script>
   <script>
-  /* ===== Background particles: disappear while passing over text ===== */
-  (function () {
-    var host = document.getElementById('fx'); if (!host) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var PAD = 10, flow = [], fixedBox = [], fixedCache = new Map(), timer = 0, lastRun = 0;
+    /* ===== Background particles: disappear while passing over text ===== */
+    (function () {
+      var host = document.getElementById('fx'); if (!host) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var PAD = 10, flow = [], fixedBox = [], fixedCache = new Map(), timer = 0, lastRun = 0;
 
-    function isFixed(el) {
-      var chain = [], e = el, res = false;
-      while (e && e !== document.body && e !== document.documentElement) {
-        if (fixedCache.has(e)) { res = fixedCache.get(e); break }
-        chain.push(e);
-        if (getComputedStyle(e).position === 'fixed') { res = true; break }
-        e = e.parentElement;
-      }
-      chain.forEach(function (c) { fixedCache.set(c, res) });
-      return res;
-    }
-
-    /* remember where every line of text sits (page coordinates; fixed UI in viewport coordinates) */
-    function collect() {
-      lastRun = performance.now();
-      var sx = window.scrollX, sy = window.scrollY, range = document.createRange();
-      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-      var f = [], x = [], n;
-      fixedCache.clear();
-      while ((n = w.nextNode())) {
-        if (!n.nodeValue || !n.nodeValue.trim()) continue;
-        var p = n.parentElement;
-        if (!p || p.closest('script,style,noscript,template,svg,#fx')) continue;
-        if (p.checkVisibility && !p.checkVisibility({ checkVisibilityCSS: true })) continue;
-        range.selectNodeContents(n);
-        var rs = range.getClientRects(), fx = isFixed(p);
-        for (var i = 0; i < rs.length; i++) {
-          var r = rs[i]; if (r.width < 2 || r.height < 2) continue;
-          if (fx) x.push({ l: r.left, t: r.top, r: r.right, b: r.bottom });
-          else f.push({ l: r.left + sx, t: r.top + sy, r: r.right + sx, b: r.bottom + sy });
+      function isFixed(el) {
+        var chain = [], e = el, res = false;
+        while (e && e !== document.body && e !== document.documentElement) {
+          if (fixedCache.has(e)) { res = fixedCache.get(e); break }
+          chain.push(e);
+          if (getComputedStyle(e).position === 'fixed') { res = true; break }
+          e = e.parentElement;
         }
+        chain.forEach(function (c) { fixedCache.set(c, res) });
+        return res;
       }
-      flow = f; fixedBox = x;
-    }
-    function schedule(ms) { clearTimeout(timer); timer = setTimeout(collect, ms) }
 
-    var parts = [].slice.call(host.children);
-    function tick() {
-      var sx = window.scrollX, sy = window.scrollY, vh = window.innerHeight;
-      for (var i = 0; i < parts.length; i++) {
-        var b = parts[i].getBoundingClientRect(), hit = false;
-        if (b.bottom > 0 && b.top < vh) {
-          var l = b.left - PAD, r = b.right + PAD, t = b.top - PAD, bt = b.bottom + PAD, k, q;
-          for (k = 0; k < flow.length && !hit; k++) {
-            q = flow[k];
-            var qt = q.t - sy; if (qt > bt || q.b - sy < t) continue;
-            if (q.l - sx < r && q.r - sx > l) hit = true;
-          }
-          for (k = 0; k < fixedBox.length && !hit; k++) {
-            q = fixedBox[k];
-            if (q.t < bt && q.b > t && q.l < r && q.r > l) hit = true;
+      /* remember where every line of text sits (page coordinates; fixed UI in viewport coordinates) */
+      function collect() {
+        lastRun = performance.now();
+        var sx = window.scrollX, sy = window.scrollY, range = document.createRange();
+        var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        var f = [], x = [], n;
+        fixedCache.clear();
+        while ((n = w.nextNode())) {
+          if (!n.nodeValue || !n.nodeValue.trim()) continue;
+          var p = n.parentElement;
+          if (!p || p.closest('script,style,noscript,template,svg,#fx')) continue;
+          if (p.checkVisibility && !p.checkVisibility({ checkVisibilityCSS: true })) continue;
+          range.selectNodeContents(n);
+          var rs = range.getClientRects(), fx = isFixed(p);
+          for (var i = 0; i < rs.length; i++) {
+            var r = rs[i]; if (r.width < 2 || r.height < 2) continue;
+            if (fx) x.push({ l: r.left, t: r.top, r: r.right, b: r.bottom });
+            else f.push({ l: r.left + sx, t: r.top + sy, r: r.right + sx, b: r.bottom + sy });
           }
         }
-        if (parts[i]._gone !== hit) { parts[i]._gone = hit; parts[i].classList.toggle('gone', hit) }
+        flow = f; fixedBox = x;
       }
-      requestAnimationFrame(tick);
-    }
+      function schedule(ms) { clearTimeout(timer); timer = setTimeout(collect, ms) }
 
-    /* keep the text map fresh: layout changes, fonts, carousels scrolling, late content */
-    window.addEventListener('resize', function () { schedule(150) });
-    window.addEventListener('load', function () { schedule(100) });
-    document.addEventListener('scroll', function () { if (performance.now() - lastRun > 250) schedule(80) }, true);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { schedule(50) });
-    if ('ResizeObserver' in window) new ResizeObserver(function () { schedule(200) }).observe(document.body);
-    if ('MutationObserver' in window) new MutationObserver(function () { schedule(400) }).observe(document.body, { childList: true, subtree: true, characterData: true });
-    setInterval(collect, 2500);
-    collect(); requestAnimationFrame(tick);
-  })();
-</script>
+      var parts = [].slice.call(host.children);
+      function tick() {
+        var sx = window.scrollX, sy = window.scrollY, vh = window.innerHeight;
+        for (var i = 0; i < parts.length; i++) {
+          var b = parts[i].getBoundingClientRect(), hit = false;
+          if (b.bottom > 0 && b.top < vh) {
+            var l = b.left - PAD, r = b.right + PAD, t = b.top - PAD, bt = b.bottom + PAD, k, q;
+            for (k = 0; k < flow.length && !hit; k++) {
+              q = flow[k];
+              var qt = q.t - sy; if (qt > bt || q.b - sy < t) continue;
+              if (q.l - sx < r && q.r - sx > l) hit = true;
+            }
+            for (k = 0; k < fixedBox.length && !hit; k++) {
+              q = fixedBox[k];
+              if (q.t < bt && q.b > t && q.l < r && q.r > l) hit = true;
+            }
+          }
+          if (parts[i]._gone !== hit) { parts[i]._gone = hit; parts[i].classList.toggle('gone', hit) }
+        }
+        requestAnimationFrame(tick);
+      }
 
-    <script type="text/plain" data-dyn="gallery">
+      /* keep the text map fresh: layout changes, fonts, carousels scrolling, late content */
+      window.addEventListener('resize', function () { schedule(150) });
+      window.addEventListener('load', function () { schedule(100) });
+      document.addEventListener('scroll', function () { if (performance.now() - lastRun > 250) schedule(80) }, true);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { schedule(50) });
+      if ('ResizeObserver' in window) new ResizeObserver(function () { schedule(200) }).observe(document.body);
+      if ('MutationObserver' in window) new MutationObserver(function () { schedule(400) }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      setInterval(collect, 2500);
+      collect(); requestAnimationFrame(tick);
+    })();
+  </script>
+
+  <script type="text/plain" data-dyn="gallery">
     /* ===== Gallery: tabs, edge-in rows, depth fade, tilt, lightbox ===== */
     (function () {
       var sec = document.getElementById('gallery'); if (!sec) return;
@@ -7927,8 +7946,8 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
       movePill();
     })();
   </script>
-   <script>
-    
+  <script>
+
     (function () {
       var sec = document.getElementById('contact'); if (!sec) return;
 
@@ -8206,391 +8225,730 @@ function rememberBg(bg) { try { if (bg) sessionStorage.setItem('cs_bg', bg); } c
       } else play();
     })();
   </script>
-  <!-- ===== PASTE THIS WHOLE BLOCK in index.html, just above the closing </body> tag ===== -->
-<!-- ===== REPLACE your whole old "cards" snippet (from its <style> line to its </script>) with this block ===== -->
-<style>
-  /* project cards fed from the database: the card mockup follows the "Mockup type" you pick in the dashboard */
-  .scr.hasimg{padding:0;background:var(--pm-sc)}
-  .scr.hasimg img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-  .scr.phone.hasimg{border:3px solid rgba(0,0,0,.85);border-radius:20px}
-
-  /* Laptop only: one desktop frame, centred, no phone */
-  .pjmedia.m-lap .scr.web{left:50%;top:12%;width:84%;height:auto;aspect-ratio:16/10;margin-left:-42%;transform:rotate(0)}
-  .pjmedia.m-lap .scr.phone{display:none}
-
-  /* Mobile app: one phone frame, centred, no desktop frame */
-  .pjmedia.m-app .scr.web{display:none}
-  .pjmedia.m-app .scr.phone{left:50%;right:auto;top:9%;bottom:auto;width:31%;margin-left:-15.5%;transform:rotate(0)}
-
-  /* Website / dashboard: desktop frame + phone (the original layout) - the frame follows a 16:10 screen so nothing is cut off */
-  .pjmedia.m-web .scr.web.hasimg{left:5%;top:12%;width:72%;height:auto;aspect-ratio:16/10}
-  .pjmedia.m-web.nophone .scr.web{left:50%;top:12%;width:84%;height:auto;aspect-ratio:16/10;margin-left:-42%;transform:rotate(0)}
-.pjmedia.m-web.nophone .scr.phone{display:none}
-</style>
-<script>
-(function () {
-  var URL_ = 'https://ksdfircephlwgayamvdk.supabase.co';
-  var KEY = 'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz';
-  if (URL_.indexOf('YOUR-') > -1) return;
-  var grid = document.querySelector('.pjgrid'); if (!grid) return;
-  function safe(u) { u = String(u || '').trim(); return /^\s*(javascript|vbscript):/i.test(u) || /^\s*data:(?!image\/)/i.test(u) ? '' : u }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
-  function arr(v) { if (typeof v === 'string') { try { v = JSON.parse(v) } catch (e) { v = [] } } return Array.isArray(v) ? v : [] }
-  /* put the uploaded picture inside a frame; if the picture cannot load, the frame gets its original drawing back (never an empty box) */
-  function shot(box, src, alt) {
-    if (!box) return;
-    if (box.dataset.orig === undefined) box.dataset.orig = box.innerHTML;
-    if (!src) { box.classList.remove('hasimg'); box.innerHTML = box.dataset.orig; return }
-    var im = new Image(); im.alt = alt || ''; im.decoding = 'async'; im.draggable = false;
-    im.onerror = function () { box.classList.remove('hasimg'); box.innerHTML = box.dataset.orig };
-    im.src = src; box.classList.add('hasimg'); box.innerHTML = ''; box.appendChild(im);
-  }
-  var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-  function newCard(n) {
-    var a = document.createElement('article'); a.className = 'pjcard in pj' + (((n - 1) % 4) + 1);
-    a.innerHTML = '<div class="pjmedia"><div class="scr web"></div><div class="scr phone"></div><a class="pjview" href="#">View case study ' + arrow + '</a></div><div class="pjbody"><div><div class="pjmeta"><b></b><span></span></div><h3 class="pjname"></h3><p class="pjdesc"></p></div></div>';
-    grid.appendChild(a); return a;
-  }
-  function paint(rows) {
-    if (!rows.length) return;
-    var existing = {}; [].forEach.call(grid.querySelectorAll('.pjcard[data-slug]'), function (c) { existing[c.getAttribute('data-slug')] = c });
-    var used = {}, n = 0;
-    rows.forEach(function (p) {
-      n++; var card = existing[p.slug]; if (!card) { card = newCard(n); card.setAttribute('data-slug', p.slug) } used[p.slug] = 1;
-      var media = card.querySelector('.pjmedia'), web = card.querySelector('.scr.web'), ph = card.querySelector('.scr.phone');
-      var type = String(p.type || 'web').toLowerCase().trim(), mode = type === 'app' ? 'm-app' : type === 'laptop' ? 'm-lap' : 'm-web';
-      var phones = arr(p.mobile_images).map(safe).filter(Boolean), desk = safe(p.desktop_image);
-      media.classList.remove('m-app', 'm-lap', 'm-web'); media.classList.add(mode);
-      media.classList.toggle('nophone', mode === 'm-web' && !phones[0]);
-      if (mode === 'm-app') shot(ph, phones[0] || '', p.title);                       /* app: the first phone screen */
-      else if (mode === 'm-lap') shot(web, desk, p.title);                            /* laptop: the desktop screen only */
-      else { shot(web, desk, p.title); shot(ph, phones[0] || '', p.title) }          /* website: desktop + phone */
-      if (p.accent) media.style.setProperty('--pm-bg', 'linear-gradient(140deg,' + p.accent + 'cc,' + p.accent + '55)');
-      var b = card.querySelector('.pjmeta b'), s = card.querySelector('.pjmeta span'), h = card.querySelector('.pjname'), d = card.querySelector('.pjdesc');
-      if (b) b.textContent = (n < 10 ? '0' : '') + n; if (s && p.category) s.textContent = p.category; if (h && p.title) h.textContent = p.title; if (d && p.summary) d.textContent = p.summary;
-      var a = card.querySelector('.pjview'); if (a) { a.setAttribute('href', 'project.html?slug=' + encodeURIComponent(p.slug)); a.onclick = function () { try { sessionStorage.setItem('cs_bg', getComputedStyle(media).backgroundImage) } catch (e) { } } }
-    });
-    Object.keys(existing).forEach(function (k) { if (!used[k]) existing[k].remove() });   /* a card with no matching published project disappears */
-    var lede = document.querySelector('.pjlede'); if (lede) lede.textContent = rows.length + (rows.length === 1 ? ' project' : ' projects') + ' where research, strategy and craft met.';
-  }
-  fetch(URL_ + '/rest/v1/projects?published=eq.true&order=position.asc&select=slug,title,category,summary,type,accent,desktop_image,mobile_images', { headers: { apikey: KEY } })
-    .then(function (r) { if (!r.ok) throw 0; return r.json() }).then(paint).catch(function () { /* keep the built-in cards */ });
-})();
-</script>
-<script>
-/* Home page content from your dashboard: "Project screens" carousel + "Work, moments & people" gallery.
-   Needs the three <script type="text/plain" data-dyn="..."> changes described in the instructions. */
-(function () {
-  var URL_ = 'https://ksdfircephlwgayamvdk.supabase.co';   // ◄ EDIT: your Project URL
-  var KEY = 'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz';                     // ◄ EDIT: your publishable key
-
-  function get(q) {
-    if (URL_.indexOf('YOUR-') > -1) return Promise.resolve(null);
-    var f = fetch(URL_ + '/rest/v1/' + q, { headers: { apikey: KEY } }).then(function (r) { if (!r.ok) throw 0; return r.json() });
-    return Promise.race([f, new Promise(function (_, no) { setTimeout(no, 6000) })]).catch(function () { return null });
-  }
-  function url(u) { u = String(u || '').trim(); return /^(https?:\/\/|\/|[\w.-]+\/|data:image\/)/i.test(u) ? u : '' }
-  function arr(v) { if (typeof v === 'string') { try { v = JSON.parse(v) } catch (e) { v = [] } } return Array.isArray(v) ? v : [] }
-  function run(name, patch) {
-    var src = document.querySelector('script[type="text/plain"][data-dyn="' + name + '"]'); if (!src) return;
-    var code = src.textContent; try { if (patch) code = patch(code) } catch (e) { }
-    var s = document.createElement('script'); s.text = code; document.body.appendChild(s);
-  }
-  function hide(id) { var e = document.getElementById(id); if (e) e.style.display = 'none' }
-
-  Promise.all([
-    get('screens?published=eq.true&order=position.asc&select=*'),
-    get('gallery_items?published=eq.true&order=position.asc&select=*')
-  ]).then(function (res) {
-    var sc = res[0], gl = res[1];
-
-    /* ---- carousel ---- */
-    if (sc && sc.length) {
-      window.__DB_SCREENS = sc.map(function (r) {
-        return {
-          title: r.title || '', cat: r.cat || '', year: r.year || '', desc: r.description || '', role: r.role || '', time: r.timeline || '', tools: r.tools || '',
-          tags: arr(r.tags), link: r.project_slug ? 'project.html?slug=' + encodeURIComponent(r.project_slug) : (r.link || '#'),
-          images: arr(r.images).map(url).filter(Boolean), slides: r.slides || 3, fit: r.fit === 'cover' ? 'cover' : 'contain'
-        };
-      });
+  <style>
+    /* project cards fed from the database: the card mockup follows the "Mockup type" you pick in the dashboard */
+    .scr.hasimg {
+      padding: 0;
+      background: var(--pm-sc)
     }
-    if (sc && !sc.length) hide('screens');
-    else { run('screens', function (c) { return c.replace('var SCREENS = [', 'var SCREENS = window.__DB_SCREENS || ['); }); run('flow'); }
 
-    /* ---- gallery ---- */
-    if (gl && gl.length) {
-      var seen = {}, tabs = ['All'];
-      window.__DB_ITEMS = gl.filter(function (r) { return url(r.src) }).map(function (r) {
-        var cat = r.cat || 'Designs'; if (!seen[cat]) { seen[cat] = 1; tabs.push(cat) }
-        var it = { cat: cat, title: r.title || '', note: r.note || '', src: url(r.src) };
-        if (/^\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(String(r.ratio || ''))) it.r = String(r.ratio).replace(/\s/g, '');
-        return it;
-      });
-      window.__DB_TABS = tabs;
+    .scr.hasimg img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center
     }
-    if (gl && !gl.length) hide('gallery');
-    else run('gallery', function (c) { return c.replace('var TABS = [', 'var TABS = window.__DB_TABS || [').replace('var ITEMS = [', 'var ITEMS = window.__DB_ITEMS || ['); });
-  });
-})();
-</script>
-<!-- ===== PASTE THIS BLOCK in index.html, just above </body> (after the other snippets) =====
-     It starts loading a case study the moment you hover or touch its link, so the project page opens instantly. -->
-<script>
-(function () {
-  var U = 'https://ksdfircephlwgayamvdk.supabase.co';                 // ◄ your Project URL
-  var K = 'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz';          // ◄ your publishable key
-  var done = {};
-  function pre(e) {
-    var a = e.target.closest && e.target.closest('a[href*="project.html?slug="]'); if (!a) return;
-    var m = /slug=([^&#]+)/.exec(a.getAttribute('href')); if (!m) return;
-    var slug = decodeURIComponent(m[1]); if (done[slug]) return; done[slug] = 1;
-    fetch(U + '/rest/v1/projects?published=eq.true&select=*&slug=eq.' + encodeURIComponent(slug) + '&limit=1', { headers: { apikey: K } })
-      .then(function (r) { return r.ok ? r.json() : [] })
-      .then(function (rows) { if (rows[0]) try { localStorage.setItem('cs_p_' + slug, JSON.stringify(rows[0])) } catch (e) { } })
-      .catch(function () { delete done[slug] });
-  }
-  document.addEventListener('pointerover', pre, { passive: true });
-  document.addEventListener('pointerdown', pre, { passive: true });
-  document.addEventListener('touchstart', pre, { passive: true });
-  document.addEventListener('focusin', pre);
-})();
-</script>
-<!-- ===== FESTIVAL BACKGROUND: paste this block in index.html just above </body> ===== -->
-<style>
-  /* snow-style fall (the normal icons rise; festival items that "fall" use this) */
-  .fxp.fall{top:-60px;bottom:auto;animation-name:fxfall}
-  @keyframes fxfall{
-    0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
-    10%{opacity:var(--o)}
-    50%{transform:translate3d(var(--sw),55vh,0) rotate(calc(var(--rot)*.5))}
-    90%{opacity:var(--o)}
-    100%{transform:translate3d(calc(var(--sw)*-.6),115vh,0) rotate(var(--rot));opacity:0}
-  }
-  /* theme-aware ice colours (Christmas) */
-  :root{--ice1:#d6eaff;--ice2:#ffffff}
-  :root[data-theme="light"]{--ice1:#6a97c7;--ice2:#93b2d3}
-  .fxp.fest svg{stroke-width:1.5;animation:fxtw var(--tw,4s) ease-in-out infinite alternate}
-  .fxp.fest.sf svg{fill:currentColor;fill-opacity:.16}
-  .fxp.far{filter:blur(.7px)}
-  @keyframes fxtw{from{transform:scale(.86)}to{transform:scale(1.1)}}
-  /* small greeting pill (top centre) */
-  .fwish{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;z-index:60;pointer-events:none;display:flex;align-items:center;gap:9px;
-    padding:8px 16px 8px 12px;border-radius:99px;font-size:13px;font-weight:500;line-height:1;font-family:inherit;letter-spacing:.02em;color:var(--pfg,#f2f2f2);white-space:nowrap;
-    background:rgba(128,128,128,.16);border:1px solid rgba(128,128,128,.3);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
-    box-shadow:0 8px 24px -10px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,-14px) scale(.96);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
-  .fwish.in{opacity:1;transform:translate(-50%,0) scale(1)}
-  .fwish svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--wc,currentColor);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:fxtw 2.4s ease-in-out infinite alternate}
-  @media(max-width:860px){.fwish{font-size:12px;padding:7px 14px 7px 10px}}
-</style>
-<script>
-/* Seasonal background. Normal days: nothing changes (your design-tool icons stay).
-   Festival days: the same floating particles turn into simple festival shapes.
-   Preview any time:  index.html?festival=christmas   (or newyear, valentine, holi, diwali,
-   easter, eid, lunar, halloween)   |   index.html?festival=off  forces the normal look. */
-(function () {
-  var host = document.getElementById('fx'); if (!host) return;
-  var parts = [].slice.call(host.querySelectorAll('.fxp')); if (!parts.length) return;
 
-  /* ---------- shapes (24x24, same thin-line style as your icons) ---------- */
-  var G = {
-    flake:'<path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.6 4.4L12 6.8l2.4-2.4M9.6 19.6L12 17.2l2.4 2.4M4.6 9.4l3.3.8-.9 3.2M19.4 14.6l-3.3-.8.9-3.2M4.6 14.6l3.3-.8-.9-3.2M19.4 9.4l-3.3.8.9 3.2"/>',
-    crystal:'<path d="M12 3l7 6.5v5L12 21l-7-6.5v-5z"/><path d="M12 3v18M5 9.5l14 5M19 9.5l-14 5"/>',
-    star4:'<path d="M12 3c.6 4.8 2.7 6.9 8 9-5.3 2.1-7.4 4.2-8 9-.6-4.8-2.7-6.9-8-9 5.3-2.1 7.4-4.2 8-9z"/>',
-    star5:'<path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/>',
-    dot:'<circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/>',
-    ring:'<circle cx="12" cy="12" r="6"/>',
-    tree:'<path d="M12 3l5 6h-3l4 5h-4l3 4H7l3-4H6l4-5H7z"/><path d="M12 18v3"/>',
-    heart:'<path d="M12 20.5C5 15.5 3 11.5 3 8.7 3 6.2 5 4.5 7.2 4.5c1.9 0 3.5 1.1 4.8 3 1.3-1.9 2.9-3 4.8-3C19 4.5 21 6.2 21 8.7c0 2.8-2 6.8-9 11.8z"/>',
-    crescent:'<path d="M19 14.5A8 8 0 1 1 10 4a6.5 6.5 0 0 0 9 10.5z"/>',
-    marigold:'<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="5.6" r="2.8"/><circle cx="12" cy="18.4" r="2.8"/><circle cx="5.6" cy="12" r="2.8"/><circle cx="18.4" cy="12" r="2.8"/><circle cx="7.5" cy="7.5" r="2.3"/><circle cx="16.5" cy="7.5" r="2.3"/><circle cx="7.5" cy="16.5" r="2.3"/><circle cx="16.5" cy="16.5" r="2.3"/>',
-    lotus:'<path d="M12 4c2.5 2.8 2.5 7 0 10-2.5-3-2.5-7.2 0-10zM12 14c-1-3.5-4-5.5-8-5.5 0 4 2.5 6.5 8 5.5zM12 14c1-3.5 4-5.5 8-5.5 0 4-2.5 6.5-8 5.5z"/><path d="M6 19h12"/>',
-    powder:'<circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"/><circle cx="5" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="8" r="2" fill="currentColor" stroke="none"/><circle cx="17.5" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="6" cy="18" r="2.2" fill="currentColor" stroke="none"/>',
-    splash:'<circle cx="12" cy="12" r="7.5" fill="currentColor" stroke="none" opacity=".85"/>',
-    egg:'<path d="M12 3c-3.6 0-6.5 6-6.5 10.5a6.5 6.5 0 0 0 13 0C18.5 9 15.6 3 12 3z"/><path d="M6 13.500l3-2 3 2 3-2 3 2"/>',
-    tulip:'<path d="M12 21v-8M7 6c0 4 2 7 5 7s5-3 5-7l-2.5 2L12 4 9.5 8z"/><path d="M12 17c-2.5 0-4-1-5-3M12 17c2.5 0 4-1 5-3"/>',
-    blossom:'<circle cx="12" cy="12" r="2"/><circle cx="12" cy="5.8" r="3.2"/><circle cx="17.9" cy="10.1" r="3.2"/><circle cx="15.6" cy="17.1" r="3.2"/><circle cx="8.4" cy="17.1" r="3.2"/><circle cx="6.1" cy="10.1" r="3.2"/>',
-    coin:'<circle cx="12" cy="12" r="8.5"/><rect x="9" y="9" width="6" height="6" rx="1"/>',
-    pumpkin:'<path d="M12 7c-5 0-8 3-8 6.500S7 20 12 20s8-3 8-6.500S17 7 12 7z"/><path d="M12 7V4M9 8.500c-1.5 2.5-1.5 8 0 10.500M15 8.500c1.5 2.5 1.5 8 0 10.5"/>',
-    bat:'<path d="M12 9c.9 0 1.5-.7 1.9-2l.9 2c2-.5 4.5.3 7.2 3.2-2-.6-3.6.1-4.6 1.6-.8-.8-1.9-.9-2.8 0L12 16l-2.6-2.200c-.9-.9-2-.8-2.8 0C5.6 12.3 4 11.6 2 12.2 4.7 9.3 7.2 8.5 9.2 9l.9-2c.4 1.3 1 2 1.9 2z"/>',
-    ghost:'<path d="M5 20V11a7 7 0 0 1 14 0v9l-2.3-1.800L14.3 20 12 18.2 9.7 20l-2.4-1.800z"/><circle cx="9.5" cy="11" r=".9" fill="currentColor"/><circle cx="14.5" cy="11" r=".9" fill="currentColor"/>'
-  };
+    .scr.phone.hasimg {
+      border: 3px solid rgba(0, 0, 0, .85);
+      border-radius: 20px
+    }
 
-  /* ---------- festivals: shapes (repeat = more common), colours, motion, size ---------- */
-  var F = {
-    christmas:{mode:'fall', size:[16,40], o:[.28,.5], dur:[16,28], sway:[24,70], rot:[40,160],
-      shapes:['flake','flake','flake','flake','flake','crystal','crystal','star4','star4','dot','dot','tree'],
-      colors:['var(--ice1)','var(--ice2)','var(--ice1)','#c6a66b']},
-    newyear:{mode:'rise', size:[16,38], o:[.28,.5], dur:[14,24], sway:[10,36], rot:[30,120],
-      shapes:['star4','star4','star4','star5','ring','ring','dot','dot','dot'],
-      colors:['#c6a66b','#e8d4a2','#f4efe4','#c6a66b']},
-    valentine:{mode:'rise', size:[18,41], o:[.28,.5], dur:[16,26], sway:[14,44], rot:[20,70],
-      shapes:['heart','heart','heart','heart','heart','dot','ring'],
-      colors:['#e05a7a','#f08aa3','#c6a66b','#e05a7a']},
-    holi:{mode:'rise', size:[18,50], o:[.28,.5], dur:[15,26], sway:[16,52], rot:[20,90],
-      shapes:['powder','splash','splash','splash','powder','dot','ring'],
-      colors:['#e0449a','#ff8a2b','#27b5a6','#7b5be0','#f2c61f','#3b9dff']},
-    diwali:{mode:'rise', size:[18,41], o:[.28,.5], dur:[16,28], sway:[14,46], rot:[30,110],
-      shapes:['marigold','marigold','marigold','lotus','star4','star4','dot','ring'],
-      colors:['#ff9a2e','#f4b942','#c6a66b','#e0653a']},
-    easter:{mode:'rise', size:[18,41], o:[.28,.5], dur:[17,28], sway:[12,40], rot:[20,70],
-      shapes:['egg','egg','egg','tulip','tulip','blossom','blossom','dot'],
-      colors:['#f4a6c0','#9fd8c3','#f3d56b','#b6a4ee','#8fc6f0']},
-    eid:{mode:'rise', size:[18,41], o:[.28,.5], dur:[17,28], sway:[10,36], rot:[20,80],
-      shapes:['crescent','crescent','crescent','star5','star5','star4','dot','ring'],
-      colors:['#c6a66b','#e8d4a2','#4fc3b0','#f4efe4']},
-    lunar:{mode:'fall', size:[18,41], o:[.28,.5], dur:[17,28], sway:[14,50], rot:[30,120],
-      shapes:['blossom','blossom','blossom','coin','coin','star4','dot'],
-      colors:['#e0433a','#f2c14e','#c6a66b','#e0433a']},
-    halloween:{mode:'rise', size:[21,46], o:[.28,.5], dur:[15,26], sway:[16,52], rot:[20,80],
-      shapes:['pumpkin','pumpkin','bat','bat','bat','ghost','ghost','dot'],
-      colors:['#ff8a1f','#9b6bff','#ff8a1f','#c9c2d6']}
-  };
+    /* Laptop only: one desktop frame, centred, no phone */
+    .pjmedia.m-lap .scr.web {
+      left: 50%;
+      top: 12%;
+      width: 84%;
+      height: auto;
+      aspect-ratio: 16/10;
+      margin-left: -42%;
+      transform: rotate(0)
+    }
 
-  var FILL={star4:1,star5:1,heart:1,tree:1,egg:1,pumpkin:1,ghost:1,bat:1,crescent:1,tulip:1,coin:1,crystal:1};
-  var WISH={christmas:['Merry Christmas','tree','#c6a66b'],newyear:['Happy New Year','star4','#c6a66b'],valentine:['Happy Valentine\u2019s Day','heart','#e05a7a'],
-    holi:['Happy Holi','powder','#e0449a'],diwali:['Happy Diwali','marigold','#ff9a2e'],easter:['Happy Easter','egg','#f4a6c0'],eid:['Eid Mubarak','crescent','#c6a66b'],
-    lunar:['Happy Lunar New Year','blossom','#e0433a'],halloween:['Happy Halloween','pumpkin','#ff8a1f']};
+    .pjmedia.m-lap .scr.phone {
+      display: none
+    }
 
-  /* ---------- when each festival runs ---------- */
-  function d(y,m,dd){return new Date(y,m-1,dd)}
-  var DAY=864e5;
-  /* movable festivals: [festival day, days shown before, days shown after] — add future years here */
-  var MOVING = {
-    diwali:[[2026,11,8],[2027,10,29],[2028,10,17]],
-    holi:[[2027,3,22],[2028,3,11]],
-    easter:[[2026,4,5],[2027,3,28],[2028,4,16]],
-    eid:[[2027,3,10],[2028,2,27]],
-    lunar:[[2027,2,6],[2028,1,26]]
-  };
-  var SPAN = {diwali:[5,2], holi:[3,1], easter:[5,1], eid:[2,2], lunar:[4,6]};
+    /* Mobile app: one phone frame, centred, no desktop frame */
+    .pjmedia.m-app .scr.web {
+      display: none
+    }
 
-  /* admin setting (Landing page hero > Festival background): auto | off | a festival name */
-  var SUPABASE_URL='https://ksdfircephlwgayamvdk.supabase.co', SUPABASE_KEY='sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz', CK='fest_setting_v1';
-  function getSet(){try{return localStorage.getItem(CK)}catch(e){return null}}
-  function setSet(v){try{localStorage.setItem(CK,v)}catch(e){}}
-  function pick(now){
-    var q=(location.search.match(/[?&]festival=([a-z]+)/)||[])[1];
-    if(q) return q==='off'?null:(F[q]?q:null);
-    var st=getSet(); if(st&&st!=='auto') return st==='off'?null:(F[st]?st:null);
-    var m=now.getMonth()+1, day=now.getDate();
-    var t=d(now.getFullYear(),m,day).getTime(), k, i, s;
-    for(k in MOVING){ s=SPAN[k];
-      for(i=0;i<MOVING[k].length;i++){ var f=d.apply(null,MOVING[k][i]).getTime();
-        if(t>=f-s[0]*DAY && t<=f+s[1]*DAY) return k; } }
-    if(m===12&&day<=26) return 'christmas';
-    if((m===12&&day>=27)||(m===1&&day<=2)) return 'newyear';
-    if(m===2&&day>=7&&day<=14) return 'valentine';
-    if(m===10&&day>=24) return 'halloween';
-    return null;                       /* normal season: untouched default */
-  }
+    .pjmedia.m-app .scr.phone {
+      left: 50%;
+      right: auto;
+      top: 9%;
+      bottom: auto;
+      width: 31%;
+      margin-left: -15.5%;
+      transform: rotate(0)
+    }
 
-  var key=pick(new Date());
-  if(!/[?&]festival=/.test(location.search)) try{
-    fetch(SUPABASE_URL+'/rest/v1/hero?id=eq.1&select=festival',{headers:{apikey:SUPABASE_KEY}}).then(function(r){return r.ok?r.json():null}).then(function(rows){
-      if(!rows||!rows[0]) return; var v=rows[0].festival||'auto';
-      if(v!==(getSet()||'auto')){ setSet(v); try{ if(!sessionStorage.getItem('fest_rl')){sessionStorage.setItem('fest_rl','1');location.reload()} }catch(e){} }
-    }).catch(function(){});
-  }catch(e){}
-  if(!key) return;
-  var c=F[key], n=parts.length;
-  function r(a){return a[0]+Math.random()*(a[1]-a[0])}
-  /* depth: small = far (soft, slow, faint), big = near (crisp, bolder, quicker) */
-  parts.forEach(function(el,i){
-    var shape=c.shapes[i%c.shapes.length], t=Math.pow(Math.random(),1.25), sg=Math.random()<.5?-1:1,
-        size=(parseFloat(el.style.width)||c.size[0])*(.8+.2*t),   /* same size as your normal icons */
-        dur=c.dur[1]-(c.dur[1]-c.dur[0])*t*.6,
-        op=c.o[0]+(c.o[1]-c.o[0])*t;
-    el.className='fxp fest'+(c.mode==='fall'?' fall':'');
-    el.innerHTML='<svg viewBox="0 0 24 24">'+G[shape]+'</svg>';
-    el.style.left=(Math.random()*96+1).toFixed(1)+'vw';
-    el.style.width=el.style.height=size.toFixed(0)+'px';
-    el.style.color=c.colors[i%c.colors.length];
-    el.style.filter=t<.2?'blur(.6px)':'none';
-    el.style.setProperty('--o',op.toFixed(2));
-    el.style.setProperty('--sw',(sg*r(c.sway)*(.6+t)).toFixed(0)+'px');
-    el.style.setProperty('--rot',(sg*r(c.rot)).toFixed(0)+'deg');
-    el.style.animationDuration=dur.toFixed(1)+'s';
-    el.style.animationDelay=(-Math.random()*dur).toFixed(1)+'s';
-    var sv=el.firstChild; sv.style.setProperty('--tw',(2.5+Math.random()*3).toFixed(1)+'s'); sv.style.animationDelay=(-Math.random()*4).toFixed(1)+'s';
-  });
-  /* greeting pill: shows on every page load, fades away by itself */
-  (function(){
-    var w=WISH[key], preview=/[?&]festival=/.test(location.search); if(!w) return;
-    var p=document.createElement('div'); p.className='fwish'; p.setAttribute('role','status'); p.style.setProperty('--wc',w[2]);
-    p.innerHTML='<svg viewBox="0 0 24 24">'+G[w[1]]+'</svg><span>'+w[0]+'</span>'; document.body.appendChild(p);
-    /* visible only while the hero section is on screen; fades away once you scroll past it */
-    var hero=document.querySelector('.hero')||document.querySelector('header,section'), ready=false, tick=0;
-    function upd(){tick=0;if(!ready||!hero)return;var b=hero.getBoundingClientRect();p.classList.toggle('in',b.bottom>innerHeight*.35&&b.top<innerHeight)}
-    function req(){if(!tick)tick=requestAnimationFrame(upd)}
-    addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
-    setTimeout(function(){ready=true;upd()},1400);
-  })();
-  document.documentElement.setAttribute('data-festival',key);
-})();
-</script>
-<!-- ===== FESTIVAL MASCOT: paste this block in index.html just BELOW the festival background block (still above </body>) ===== -->
-<style>
-  /* colour tint: eyes, happy arcs and a thin inner outline pick up the festival colour */
-  html[data-festival]{--ft:#c6a66b}
-  html[data-festival="christmas"]{--ft:#8fc8ff}
-  html[data-festival="newyear"]{--ft:#e4c27a}
-  html[data-festival="valentine"]{--ft:#ff6b8d}
-  html[data-festival="holi"]{--ft:#e0449a}
-  html[data-festival="diwali"]{--ft:#ff9a2e}
-  html[data-festival="easter"]{--ft:#f08fb4}
-  html[data-festival="eid"]{--ft:#3fbfa8}
-  html[data-festival="lunar"]{--ft:#ef4a3f}
-  html[data-festival="halloween"]{--ft:#ff8a1f}
-  html[data-festival] .face{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ft) 55%,transparent)}
-  html[data-festival] .eye{background:color-mix(in srgb,var(--ink) 58%,var(--ft))}
-  html[data-festival] .happy svg{stroke:color-mix(in srgb,var(--ink) 58%,var(--ft))}
-  /* a tiny glint in each eye (twinkles) */
-  html[data-festival] .eye{position:relative;overflow:visible}
-  html[data-festival] .eye::after{content:"";position:absolute;left:22%;top:16%;width:30%;height:22%;border-radius:50%;background:var(--face);opacity:.9;animation:fmGlint 3.2s ease-in-out infinite}
-  html[data-festival] .eyes.blink .eye::after,html[data-festival] .eyes.squint .eye::after{opacity:0}
-  @keyframes fmGlint{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.55);opacity:.45}}
+    /* Website / dashboard: desktop frame + phone (the original layout) - the frame follows a 16:10 screen so nothing is cut off */
+    .pjmedia.m-web .scr.web.hasimg {
+      left: 5%;
+      top: 12%;
+      width: 72%;
+      height: auto;
+      aspect-ratio: 16/10
+    }
 
-  /* festival eye shapes (the look changes, the face does not) */
-  html[data-festival="newyear"] .eye{width:17px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);border-radius:0}
-  html[data-festival="newyear"] .eye::after{display:none}
-  html[data-festival="eid"] .eye{width:15px;height:20px;border-radius:50%;-webkit-mask:radial-gradient(circle at 78% 46%,transparent 38%,#000 40%);mask:radial-gradient(circle at 78% 46%,transparent 38%,#000 40%)}
-  html[data-festival="eid"] .eye::after{display:none}
-  html[data-festival="halloween"] .eye:first-child{clip-path:polygon(0 30%,100% 0,100% 100%,0 100%);border-radius:3px}
-  html[data-festival="halloween"] .eye:nth-child(2){clip-path:polygon(0 0,100% 30%,100% 100%,0 100%);border-radius:3px}
-  html[data-festival="halloween"] .eye::after{display:none}
-  html[data-festival="easter"] .eye,html[data-festival="lunar"] .eye{width:15px;height:19px;border-radius:50%}
-  html[data-festival="holi"] .eye{animation:fmHoli 6s linear infinite}
-  @keyframes fmHoli{0%,100%{background:#e0449a}20%{background:#ff8a2b}40%{background:#f2c61f}60%{background:#27b5a6}80%{background:#7b5be0}}
+    .pjmedia.m-web.nophone .scr.web {
+      left: 50%;
+      top: 12%;
+      width: 84%;
+      height: auto;
+      aspect-ratio: 16/10;
+      margin-left: -42%;
+      transform: rotate(0)
+    }
 
-  /* little accessory on the head */
-  .fm-acc{position:absolute;pointer-events:none;z-index:2;width:28px;height:20px;overflow:visible;transform-origin:50% 100%}
-  .fm-acc svg{display:block;width:100%;height:100%;overflow:visible}
-  .fm-acc.hat{top:-13px;right:-1px;transform:rotate(13deg)}
-  .fm-acc.ears{top:-17px;left:50%;width:30px;height:22px;margin-left:-15px}
-  .fm-acc.top{top:-12px;right:3px;transform:rotate(10deg)}
-  .fm-acc.tl{top:-10px;left:4px}
-  @media(max-width:860px){.fm-acc{transform-origin:50% 100%}}
-</style>
-<script>
-(function () {
-  var key = document.documentElement.getAttribute('data-festival'); if (!key) return;
-  var face = document.getElementById('face'); if (!face) return;
-  var A = {
-    christmas: ['hat', '<svg viewBox="0 0 32 22"><path d="M4 18C6 8 13 2 22 3c-1.500 3 0 7 7 11 .4 2 .3 3 0 4z" fill="#e0433a"/><rect x="2" y="16" width="28" height="5" rx="2.500" fill="#f6f3ec"/><circle cx="25" cy="4.500" r="3.200" fill="#f6f3ec"/></svg>'],
-    newyear: ['hat', '<svg viewBox="0 0 32 22"><path d="M16 2l10 18H6z" fill="#c6a66b"/><path d="M11 12l10 0M13.500 7.500l5 0M8.500 16.500l15 0" stroke="#f6efe0" stroke-width="1.600" stroke-linecap="round"/><circle cx="16" cy="2.500" r="2.600" fill="#f6efe0"/></svg>'],
-    valentine: ['top', '<svg viewBox="0 0 32 22"><path d="M14 20C4 13 7 4 14 8c7-4 10 5 0 12z" fill="#ff5c7a"/><path d="M26 11c-3.500-2.500-5-6-1.500-5.500 2 .3 1.500 1.500 1.500 1.500s-.5-1.200 1.500-1.500c3.500-.5 2 3-1.500 5.500z" fill="#ff8fa3" transform="translate(1 -1)"/></svg>'],
-    holi: ['tl', '<svg viewBox="0 0 32 22"><circle cx="8" cy="12" r="4.200" fill="#e0449a"/><circle cx="17" cy="7" r="3.200" fill="#27b5a6"/><circle cx="23" cy="14" r="3.800" fill="#f2c61f"/><circle cx="14" cy="17" r="2" fill="#7b5be0"/><circle cx="28" cy="7" r="1.800" fill="#ff8a2b"/></svg>'],
-    diwali: ['top', '<svg viewBox="0 0 32 22"><g fill="#ff9a2e"><circle cx="16" cy="6" r="4"/><circle cx="16" cy="18" r="4"/><circle cx="10" cy="12" r="4"/><circle cx="22" cy="12" r="4"/><circle cx="11.800" cy="7.800" r="3.400"/><circle cx="20.200" cy="7.800" r="3.400"/><circle cx="11.800" cy="16.200" r="3.400"/><circle cx="20.200" cy="16.200" r="3.400"/></g><circle cx="16" cy="12" r="3.200" fill="#c9561d"/></svg>'],
-    easter: ['ears', '<svg viewBox="0 0 32 24"><g transform="rotate(-14 10 22)"><ellipse cx="10" cy="11" rx="4.200" ry="10" fill="#f6f3ec"/><ellipse cx="10" cy="12" rx="2" ry="6.800" fill="#f4a6c0"/></g><g transform="rotate(14 22 22)"><ellipse cx="22" cy="11" rx="4.200" ry="10" fill="#f6f3ec"/><ellipse cx="22" cy="12" rx="2" ry="6.800" fill="#f4a6c0"/></g></svg>'],
-    eid: ['top', '<svg viewBox="0 0 32 22"><path d="M22 18A9 9 0 1 1 15 3a7.200 7.200 0 0 0 7 15z" fill="#d9b66f"/><path d="M24.500 5l1 2.200 2.300.3-1.700 1.600.4 2.300-2-1.100-2 1.100.4-2.300-1.700-1.600 2.300-.3z" fill="#f2e3bd"/></svg>'],
-    lunar: ['top', '<svg viewBox="0 0 32 22"><g fill="#e0433a"><circle cx="16" cy="6" r="4.600"/><circle cx="23.500" cy="11.500" r="4.600"/><circle cx="20.600" cy="19" r="4.600"/><circle cx="11.400" cy="19" r="4.600"/><circle cx="8.500" cy="11.500" r="4.600"/></g><circle cx="16" cy="13" r="3" fill="#f2c14e"/></svg>'],
-    halloween: ['hat', '<svg viewBox="0 0 32 22"><path d="M16 1c1 5 3 9 5 13H11c2-3 4-8 5-13z" fill="#4b3a78"/><path d="M12.500 11.500h7l.6 2.500h-8.200z" fill="#ff8a1f"/><ellipse cx="16" cy="16.500" rx="13" ry="3.600" fill="#3a2d60"/></svg>']
-  };
-  var a = A[key]; if (!a) return;
-  var el = document.createElement('span'); el.className = 'fm-acc ' + a[0]; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = a[1].replace(/(\d)\.(\d)00/g, '$1.$2'); face.appendChild(el);
-})();
-</script>
+    .pjmedia.m-web.nophone .scr.phone {
+      display: none
+    }
+  </style>
+  <script>
+    (function () {
+      var URL_ = 'https://ksdfircephlwgayamvdk.supabase.co';
+      var KEY = 'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz';
+      if (URL_.indexOf('YOUR-') > -1) return;
+      var grid = document.querySelector('.pjgrid'); if (!grid) return;
+      function safe(u) { u = String(u || '').trim(); return /^\s*(javascript|vbscript):/i.test(u) || /^\s*data:(?!image\/)/i.test(u) ? '' : u }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+      function arr(v) { if (typeof v === 'string') { try { v = JSON.parse(v) } catch (e) { v = [] } } return Array.isArray(v) ? v : [] }
+      /* put the uploaded picture inside a frame; if the picture cannot load, the frame gets its original drawing back (never an empty box) */
+      function shot(box, src, alt) {
+        if (!box) return;
+        if (box.dataset.orig === undefined) box.dataset.orig = box.innerHTML;
+        if (!src) { box.classList.remove('hasimg'); box.innerHTML = box.dataset.orig; return }
+        var im = new Image(); im.alt = alt || ''; im.decoding = 'async'; im.draggable = false;
+        im.onerror = function () { box.classList.remove('hasimg'); box.innerHTML = box.dataset.orig };
+        im.src = src; box.classList.add('hasimg'); box.innerHTML = ''; box.appendChild(im);
+      }
+      var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+      function newCard(n) {
+        var a = document.createElement('article'); a.className = 'pjcard in pj' + (((n - 1) % 4) + 1);
+        a.innerHTML = '<div class="pjmedia"><div class="scr web"></div><div class="scr phone"></div><a class="pjview" href="#">View case study ' + arrow + '</a></div><div class="pjbody"><div><div class="pjmeta"><b></b><span></span></div><h3 class="pjname"></h3><p class="pjdesc"></p></div></div>';
+        grid.appendChild(a); return a;
+      }
+      function paint(rows) {
+        if (!rows.length) return;
+        var existing = {};[].forEach.call(grid.querySelectorAll('.pjcard[data-slug]'), function (c) { existing[c.getAttribute('data-slug')] = c });
+        var used = {}, n = 0;
+        rows.forEach(function (p) {
+          n++; var card = existing[p.slug]; if (!card) { card = newCard(n); card.setAttribute('data-slug', p.slug) } used[p.slug] = 1;
+          var media = card.querySelector('.pjmedia'), web = card.querySelector('.scr.web'), ph = card.querySelector('.scr.phone');
+          var type = String(p.type || 'web').toLowerCase().trim(), mode = type === 'app' ? 'm-app' : type === 'laptop' ? 'm-lap' : 'm-web';
+          var phones = arr(p.mobile_images).map(safe).filter(Boolean), desk = safe(p.desktop_image);
+          media.classList.remove('m-app', 'm-lap', 'm-web'); media.classList.add(mode);
+          media.classList.toggle('nophone', mode === 'm-web' && !phones[0]);
+          if (mode === 'm-app') shot(ph, phones[0] || '', p.title);                       /* app: the first phone screen */
+          else if (mode === 'm-lap') shot(web, desk, p.title);                            /* laptop: the desktop screen only */
+          else { shot(web, desk, p.title); shot(ph, phones[0] || '', p.title) }          /* website: desktop + phone */
+          if (p.accent) media.style.setProperty('--pm-bg', 'linear-gradient(140deg,' + p.accent + 'cc,' + p.accent + '55)');
+          var b = card.querySelector('.pjmeta b'), s = card.querySelector('.pjmeta span'), h = card.querySelector('.pjname'), d = card.querySelector('.pjdesc');
+          if (b) b.textContent = (n < 10 ? '0' : '') + n; if (s && p.category) s.textContent = p.category; if (h && p.title) h.textContent = p.title; if (d && p.summary) d.textContent = p.summary;
+          var a = card.querySelector('.pjview'); if (a) { a.setAttribute('href', 'project.html?slug=' + encodeURIComponent(p.slug)); a.onclick = function () { try { sessionStorage.setItem('cs_bg', getComputedStyle(media).backgroundImage) } catch (e) { } } }
+        });
+        Object.keys(existing).forEach(function (k) { if (!used[k]) existing[k].remove() });   /* a card with no matching published project disappears */
+        var lede = document.querySelector('.pjlede'); if (lede) lede.textContent = rows.length + (rows.length === 1 ? ' project' : ' projects') + ' where research, strategy and craft met.';
+      }
+      fetch(URL_ + '/rest/v1/projects?published=eq.true&order=position.asc&select=slug,title,category,summary,type,accent,desktop_image,mobile_images', { headers: { apikey: KEY } })
+        .then(function (r) { if (!r.ok) throw 0; return r.json() }).then(paint).catch(function () { /* keep the built-in cards */ });
+    })();
+  </script>
+  <script>
+    /* Home page content from your dashboard: "Project screens" carousel + "Work, moments & people" gallery.
+       Needs the three <script type="text/plain" data-dyn="..."> changes described in the instructions. */
+    (function () {
+      var URL_ = 'https://ksdfircephlwgayamvdk.supabase.co';   // ◄ EDIT: your Project URL
+      var KEY = 'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz';                     // ◄ EDIT: your publishable key
+
+      function get(q) {
+        if (URL_.indexOf('YOUR-') > -1) return Promise.resolve(null);
+        var f = fetch(URL_ + '/rest/v1/' + q, { headers: { apikey: KEY } }).then(function (r) { if (!r.ok) throw 0; return r.json() });
+        return Promise.race([f, new Promise(function (_, no) { setTimeout(no, 6000) })]).catch(function () { return null });
+      }
+      function url(u) { u = String(u || '').trim(); return /^(https?:\/\/|\/|[\w.-]+\/|data:image\/)/i.test(u) ? u : '' }
+      function arr(v) { if (typeof v === 'string') { try { v = JSON.parse(v) } catch (e) { v = [] } } return Array.isArray(v) ? v : [] }
+      function run(name, patch) {
+        var src = document.querySelector('script[type="text/plain"][data-dyn="' + name + '"]'); if (!src) return;
+        var code = src.textContent; try { if (patch) code = patch(code) } catch (e) { }
+        var s = document.createElement('script'); s.text = code; document.body.appendChild(s);
+      }
+      function hide(id) { var e = document.getElementById(id); if (e) e.style.display = 'none' }
+
+      Promise.all([
+        get('screens?published=eq.true&order=position.asc&select=*'),
+        get('gallery_items?published=eq.true&order=position.asc&select=*')
+      ]).then(function (res) {
+        var sc = res[0], gl = res[1];
+
+        /* ---- carousel ---- */
+        if (sc && sc.length) {
+          window.__DB_SCREENS = sc.map(function (r) {
+            return {
+              title: r.title || '', cat: r.cat || '', year: r.year || '', desc: r.description || '', role: r.role || '', time: r.timeline || '', tools: r.tools || '',
+              tags: arr(r.tags), link: r.project_slug ? 'project.html?slug=' + encodeURIComponent(r.project_slug) : (r.link || '#'),
+              images: arr(r.images).map(url).filter(Boolean), slides: r.slides || 3, fit: r.fit === 'cover' ? 'cover' : 'contain'
+            };
+          });
+        }
+        if (sc && !sc.length) hide('screens');
+        else { run('screens', function (c) { return c.replace('var SCREENS = [', 'var SCREENS = window.__DB_SCREENS || ['); }); run('flow'); }
+
+        /* ---- gallery ---- */
+        if (gl && gl.length) {
+          var seen = {}, tabs = ['All'];
+          window.__DB_ITEMS = gl.filter(function (r) { return url(r.src) }).map(function (r) {
+            var cat = r.cat || 'Designs'; if (!seen[cat]) { seen[cat] = 1; tabs.push(cat) }
+            var it = { cat: cat, title: r.title || '', note: r.note || '', src: url(r.src) };
+            if (/^\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(String(r.ratio || ''))) it.r = String(r.ratio).replace(/\s/g, '');
+            return it;
+          });
+          window.__DB_TABS = tabs;
+        }
+        if (gl && !gl.length) hide('gallery');
+        else run('gallery', function (c) { return c.replace('var TABS = [', 'var TABS = window.__DB_TABS || [').replace('var ITEMS = [', 'var ITEMS = window.__DB_ITEMS || ['); });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var U = 'https://ksdfircephlwgayamvdk.supabase.co';                 // ◄ your Project URL
+      var K = 'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz';          // ◄ your publishable key
+      var done = {};
+      function pre(e) {
+        var a = e.target.closest && e.target.closest('a[href*="project.html?slug="]'); if (!a) return;
+        var m = /slug=([^&#]+)/.exec(a.getAttribute('href')); if (!m) return;
+        var slug = decodeURIComponent(m[1]); if (done[slug]) return; done[slug] = 1;
+        fetch(U + '/rest/v1/projects?published=eq.true&select=*&slug=eq.' + encodeURIComponent(slug) + '&limit=1', { headers: { apikey: K } })
+          .then(function (r) { return r.ok ? r.json() : [] })
+          .then(function (rows) { if (rows[0]) try { localStorage.setItem('cs_p_' + slug, JSON.stringify(rows[0])) } catch (e) { } })
+          .catch(function () { delete done[slug] });
+      }
+      document.addEventListener('pointerover', pre, { passive: true });
+      document.addEventListener('pointerdown', pre, { passive: true });
+      document.addEventListener('touchstart', pre, { passive: true });
+      document.addEventListener('focusin', pre);
+    })();
+  </script>
+  <style>
+    /* snow-style fall (the normal icons rise; festival items that "fall" use this) */
+    .fxp.fall {
+      top: -60px;
+      bottom: auto;
+      animation-name: fxfall
+    }
+
+    @keyframes fxfall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0
+      }
+
+      10% {
+        opacity: var(--o)
+      }
+
+      50% {
+        transform: translate3d(var(--sw), 55vh, 0) rotate(calc(var(--rot)*.5))
+      }
+
+      90% {
+        opacity: var(--o)
+      }
+
+      100% {
+        transform: translate3d(calc(var(--sw)*-.6), 115vh, 0) rotate(var(--rot));
+        opacity: 0
+      }
+    }
+
+    /* theme-aware ice colours (Christmas) */
+    :root {
+      --ice1: #d6eaff;
+      --ice2: #ffffff
+    }
+
+    :root[data-theme="light"] {
+      --ice1: #6a97c7;
+      --ice2: #93b2d3
+    }
+
+    .fxp.fest svg {
+      stroke-width: 1.5;
+      animation: fxtw var(--tw, 4s) ease-in-out infinite alternate
+    }
+
+    .fxp.fest.sf svg {
+      fill: currentColor;
+      fill-opacity: .16
+    }
+
+    .fxp.far {
+      filter: blur(.7px)
+    }
+
+    @keyframes fxtw {
+      from {
+        transform: scale(.86)
+      }
+
+      to {
+        transform: scale(1.1)
+      }
+    }
+
+    /* small greeting pill (top centre) */
+    .fwish {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      z-index: 60;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px 8px 12px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      font-family: inherit;
+      letter-spacing: .02em;
+      color: var(--pfg, #f2f2f2);
+      white-space: nowrap;
+      background: rgba(128, 128, 128, .16);
+      border: 1px solid rgba(128, 128, 128, .3);
+      -webkit-backdrop-filter: blur(14px) saturate(1.5);
+      backdrop-filter: blur(14px) saturate(1.5);
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .35);
+      opacity: 0;
+      transform: translate(-50%, -14px) scale(.96);
+      transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .fwish.in {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1)
+    }
+
+    .fwish svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      fill: none;
+      stroke: var(--wc, currentColor);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: fxtw 2.4s ease-in-out infinite alternate
+    }
+
+    @media(max-width:860px) {
+      .fwish {
+        font-size: 12px;
+        padding: 7px 14px 7px 10px
+      }
+    }
+  </style>
+  <script>
+    /* Seasonal background. Normal days: nothing changes (your design-tool icons stay).
+       Festival days: the same floating particles turn into simple festival shapes.
+       Preview any time:  index.html?festival=christmas   (or newyear, valentine, holi, diwali,
+       easter, eid, lunar, halloween)   |   index.html?festival=off  forces the normal look. */
+    (function () {
+      var host = document.getElementById('fx'); if (!host) return;
+      var parts = [].slice.call(host.querySelectorAll('.fxp')); if (!parts.length) return;
+
+      /* ---------- shapes (24x24, same thin-line style as your icons) ---------- */
+      var G = {
+        flake: '<path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.6 4.4L12 6.8l2.4-2.4M9.6 19.6L12 17.2l2.4 2.4M4.6 9.4l3.3.8-.9 3.2M19.4 14.6l-3.3-.8.9-3.2M4.6 14.6l3.3-.8-.9-3.2M19.4 9.4l-3.3.8.9 3.2"/>',
+        crystal: '<path d="M12 3l7 6.5v5L12 21l-7-6.5v-5z"/><path d="M12 3v18M5 9.5l14 5M19 9.5l-14 5"/>',
+        star4: '<path d="M12 3c.6 4.8 2.7 6.9 8 9-5.3 2.1-7.4 4.2-8 9-.6-4.8-2.7-6.9-8-9 5.3-2.1 7.4-4.2 8-9z"/>',
+        star5: '<path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/>',
+        dot: '<circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/>',
+        ring: '<circle cx="12" cy="12" r="6"/>',
+        tree: '<path d="M12 3l5 6h-3l4 5h-4l3 4H7l3-4H6l4-5H7z"/><path d="M12 18v3"/>',
+        heart: '<path d="M12 20.5C5 15.5 3 11.5 3 8.7 3 6.2 5 4.5 7.2 4.5c1.9 0 3.5 1.1 4.8 3 1.3-1.9 2.9-3 4.8-3C19 4.5 21 6.2 21 8.7c0 2.8-2 6.8-9 11.8z"/>',
+        crescent: '<path d="M19 14.5A8 8 0 1 1 10 4a6.5 6.5 0 0 0 9 10.5z"/>',
+        marigold: '<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="5.6" r="2.8"/><circle cx="12" cy="18.4" r="2.8"/><circle cx="5.6" cy="12" r="2.8"/><circle cx="18.4" cy="12" r="2.8"/><circle cx="7.5" cy="7.5" r="2.3"/><circle cx="16.5" cy="7.5" r="2.3"/><circle cx="7.5" cy="16.5" r="2.3"/><circle cx="16.5" cy="16.5" r="2.3"/>',
+        lotus: '<path d="M12 4c2.5 2.8 2.5 7 0 10-2.5-3-2.5-7.2 0-10zM12 14c-1-3.5-4-5.5-8-5.5 0 4 2.5 6.5 8 5.5zM12 14c1-3.5 4-5.5 8-5.5 0 4-2.5 6.5-8 5.5z"/><path d="M6 19h12"/>',
+        powder: '<circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"/><circle cx="5" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="8" r="2" fill="currentColor" stroke="none"/><circle cx="17.5" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="6" cy="18" r="2.2" fill="currentColor" stroke="none"/>',
+        splash: '<circle cx="12" cy="12" r="7.5" fill="currentColor" stroke="none" opacity=".85"/>',
+        egg: '<path d="M12 3c-3.6 0-6.5 6-6.5 10.5a6.5 6.5 0 0 0 13 0C18.5 9 15.6 3 12 3z"/><path d="M6 13.500l3-2 3 2 3-2 3 2"/>',
+        tulip: '<path d="M12 21v-8M7 6c0 4 2 7 5 7s5-3 5-7l-2.5 2L12 4 9.5 8z"/><path d="M12 17c-2.5 0-4-1-5-3M12 17c2.5 0 4-1 5-3"/>',
+        blossom: '<circle cx="12" cy="12" r="2"/><circle cx="12" cy="5.8" r="3.2"/><circle cx="17.9" cy="10.1" r="3.2"/><circle cx="15.6" cy="17.1" r="3.2"/><circle cx="8.4" cy="17.1" r="3.2"/><circle cx="6.1" cy="10.1" r="3.2"/>',
+        coin: '<circle cx="12" cy="12" r="8.5"/><rect x="9" y="9" width="6" height="6" rx="1"/>',
+        pumpkin: '<path d="M12 7c-5 0-8 3-8 6.500S7 20 12 20s8-3 8-6.500S17 7 12 7z"/><path d="M12 7V4M9 8.500c-1.5 2.5-1.5 8 0 10.500M15 8.500c1.5 2.5 1.5 8 0 10.5"/>',
+        bat: '<path d="M12 9c.9 0 1.5-.7 1.9-2l.9 2c2-.5 4.5.3 7.2 3.2-2-.6-3.6.1-4.6 1.6-.8-.8-1.9-.9-2.8 0L12 16l-2.6-2.200c-.9-.9-2-.8-2.8 0C5.6 12.3 4 11.6 2 12.2 4.7 9.3 7.2 8.5 9.2 9l.9-2c.4 1.3 1 2 1.9 2z"/>',
+        ghost: '<path d="M5 20V11a7 7 0 0 1 14 0v9l-2.3-1.800L14.3 20 12 18.2 9.7 20l-2.4-1.800z"/><circle cx="9.5" cy="11" r=".9" fill="currentColor"/><circle cx="14.5" cy="11" r=".9" fill="currentColor"/>'
+      };
+
+      /* ---------- festivals: shapes (repeat = more common), colours, motion, size ---------- */
+      var F = {
+        christmas: {
+          mode: 'fall', size: [16, 40], o: [.28, .5], dur: [16, 28], sway: [24, 70], rot: [40, 160],
+          shapes: ['flake', 'flake', 'flake', 'flake', 'flake', 'crystal', 'crystal', 'star4', 'star4', 'dot', 'dot', 'tree'],
+          colors: ['var(--ice1)', 'var(--ice2)', 'var(--ice1)', '#c6a66b']
+        },
+        newyear: {
+          mode: 'rise', size: [16, 38], o: [.28, .5], dur: [14, 24], sway: [10, 36], rot: [30, 120],
+          shapes: ['star4', 'star4', 'star4', 'star5', 'ring', 'ring', 'dot', 'dot', 'dot'],
+          colors: ['#c6a66b', '#e8d4a2', '#f4efe4', '#c6a66b']
+        },
+        valentine: {
+          mode: 'rise', size: [18, 41], o: [.28, .5], dur: [16, 26], sway: [14, 44], rot: [20, 70],
+          shapes: ['heart', 'heart', 'heart', 'heart', 'heart', 'dot', 'ring'],
+          colors: ['#e05a7a', '#f08aa3', '#c6a66b', '#e05a7a']
+        },
+        holi: {
+          mode: 'rise', size: [18, 50], o: [.28, .5], dur: [15, 26], sway: [16, 52], rot: [20, 90],
+          shapes: ['powder', 'splash', 'splash', 'splash', 'powder', 'dot', 'ring'],
+          colors: ['#e0449a', '#ff8a2b', '#27b5a6', '#7b5be0', '#f2c61f', '#3b9dff']
+        },
+        diwali: {
+          mode: 'rise', size: [18, 41], o: [.28, .5], dur: [16, 28], sway: [14, 46], rot: [30, 110],
+          shapes: ['marigold', 'marigold', 'marigold', 'lotus', 'star4', 'star4', 'dot', 'ring'],
+          colors: ['#ff9a2e', '#f4b942', '#c6a66b', '#e0653a']
+        },
+        easter: {
+          mode: 'rise', size: [18, 41], o: [.28, .5], dur: [17, 28], sway: [12, 40], rot: [20, 70],
+          shapes: ['egg', 'egg', 'egg', 'tulip', 'tulip', 'blossom', 'blossom', 'dot'],
+          colors: ['#f4a6c0', '#9fd8c3', '#f3d56b', '#b6a4ee', '#8fc6f0']
+        },
+        eid: {
+          mode: 'rise', size: [18, 41], o: [.28, .5], dur: [17, 28], sway: [10, 36], rot: [20, 80],
+          shapes: ['crescent', 'crescent', 'crescent', 'star5', 'star5', 'star4', 'dot', 'ring'],
+          colors: ['#c6a66b', '#e8d4a2', '#4fc3b0', '#f4efe4']
+        },
+        lunar: {
+          mode: 'fall', size: [18, 41], o: [.28, .5], dur: [17, 28], sway: [14, 50], rot: [30, 120],
+          shapes: ['blossom', 'blossom', 'blossom', 'coin', 'coin', 'star4', 'dot'],
+          colors: ['#e0433a', '#f2c14e', '#c6a66b', '#e0433a']
+        },
+        halloween: {
+          mode: 'rise', size: [21, 46], o: [.28, .5], dur: [15, 26], sway: [16, 52], rot: [20, 80],
+          shapes: ['pumpkin', 'pumpkin', 'bat', 'bat', 'bat', 'ghost', 'ghost', 'dot'],
+          colors: ['#ff8a1f', '#9b6bff', '#ff8a1f', '#c9c2d6']
+        }
+      };
+
+      var FILL = { star4: 1, star5: 1, heart: 1, tree: 1, egg: 1, pumpkin: 1, ghost: 1, bat: 1, crescent: 1, tulip: 1, coin: 1, crystal: 1 };
+      var WISH = {
+        christmas: ['Merry Christmas', 'tree', '#c6a66b'], newyear: ['Happy New Year', 'star4', '#c6a66b'], valentine: ['Happy Valentine\u2019s Day', 'heart', '#e05a7a'],
+        holi: ['Happy Holi', 'powder', '#e0449a'], diwali: ['Happy Diwali', 'marigold', '#ff9a2e'], easter: ['Happy Easter', 'egg', '#f4a6c0'], eid: ['Eid Mubarak', 'crescent', '#c6a66b'],
+        lunar: ['Happy Lunar New Year', 'blossom', '#e0433a'], halloween: ['Happy Halloween', 'pumpkin', '#ff8a1f']
+      };
+
+      /* ---------- when each festival runs ---------- */
+      function d(y, m, dd) { return new Date(y, m - 1, dd) }
+      var DAY = 864e5;
+      /* movable festivals: [festival day, days shown before, days shown after] — add future years here */
+      var MOVING = {
+        diwali: [[2026, 11, 8], [2027, 10, 29], [2028, 10, 17]],
+        holi: [[2027, 3, 22], [2028, 3, 11]],
+        easter: [[2026, 4, 5], [2027, 3, 28], [2028, 4, 16]],
+        eid: [[2027, 3, 10], [2028, 2, 27]],
+        lunar: [[2027, 2, 6], [2028, 1, 26]]
+      };
+      var SPAN = { diwali: [5, 2], holi: [3, 1], easter: [5, 1], eid: [2, 2], lunar: [4, 6] };
+
+      /* admin setting (Landing page hero > Festival background): auto | off | a festival name */
+      var SUPABASE_URL = 'https://ksdfircephlwgayamvdk.supabase.co', SUPABASE_KEY = 'sb_publishable_qEuibxwWwqGeVv5GFm_F0w_drshGsFz', CK = 'fest_setting_v1';
+      function getSet() { try { return localStorage.getItem(CK) } catch (e) { return null } }
+      function setSet(v) { try { localStorage.setItem(CK, v) } catch (e) { } }
+      function pick(now) {
+        var q = (location.search.match(/[?&]festival=([a-z]+)/) || [])[1];
+        if (q) return q === 'off' ? null : (F[q] ? q : null);
+        var st = getSet(); if (st && st !== 'auto') return st === 'off' ? null : (F[st] ? st : null);
+        var m = now.getMonth() + 1, day = now.getDate();
+        var t = d(now.getFullYear(), m, day).getTime(), k, i, s;
+        for (k in MOVING) {
+          s = SPAN[k];
+          for (i = 0; i < MOVING[k].length; i++) {
+            var f = d.apply(null, MOVING[k][i]).getTime();
+            if (t >= f - s[0] * DAY && t <= f + s[1] * DAY) return k;
+          }
+        }
+        if (m === 12 && day <= 26) return 'christmas';
+        if ((m === 12 && day >= 27) || (m === 1 && day <= 2)) return 'newyear';
+        if (m === 2 && day >= 7 && day <= 14) return 'valentine';
+        if (m === 10 && day >= 24) return 'halloween';
+        return null;                       /* normal season: untouched default */
+      }
+
+      var key = pick(new Date());
+      if (!/[?&]festival=/.test(location.search)) try {
+        fetch(SUPABASE_URL + '/rest/v1/hero?id=eq.1&select=festival', { headers: { apikey: SUPABASE_KEY } }).then(function (r) { return r.ok ? r.json() : null }).then(function (rows) {
+          if (!rows || !rows[0]) return; var v = rows[0].festival || 'auto';
+          if (v !== (getSet() || 'auto')) { setSet(v); try { if (!sessionStorage.getItem('fest_rl')) { sessionStorage.setItem('fest_rl', '1'); location.reload() } } catch (e) { } }
+        }).catch(function () { });
+      } catch (e) { }
+      if (!key) return;
+      var c = F[key], n = parts.length;
+      function r(a) { return a[0] + Math.random() * (a[1] - a[0]) }
+      /* depth: small = far (soft, slow, faint), big = near (crisp, bolder, quicker) */
+      parts.forEach(function (el, i) {
+        var shape = c.shapes[i % c.shapes.length], t = Math.pow(Math.random(), 1.25), sg = Math.random() < .5 ? -1 : 1,
+          size = (parseFloat(el.style.width) || c.size[0]) * (.8 + .2 * t),   /* same size as your normal icons */
+          dur = c.dur[1] - (c.dur[1] - c.dur[0]) * t * .6,
+          op = c.o[0] + (c.o[1] - c.o[0]) * t;
+        el.className = 'fxp fest' + (c.mode === 'fall' ? ' fall' : '');
+        el.innerHTML = '<svg viewBox="0 0 24 24">' + G[shape] + '</svg>';
+        el.style.left = (Math.random() * 96 + 1).toFixed(1) + 'vw';
+        el.style.width = el.style.height = size.toFixed(0) + 'px';
+        el.style.color = c.colors[i % c.colors.length];
+        el.style.filter = t < .2 ? 'blur(.6px)' : 'none';
+        el.style.setProperty('--o', op.toFixed(2));
+        el.style.setProperty('--sw', (sg * r(c.sway) * (.6 + t)).toFixed(0) + 'px');
+        el.style.setProperty('--rot', (sg * r(c.rot)).toFixed(0) + 'deg');
+        el.style.animationDuration = dur.toFixed(1) + 's';
+        el.style.animationDelay = (-Math.random() * dur).toFixed(1) + 's';
+        var sv = el.firstChild; sv.style.setProperty('--tw', (2.5 + Math.random() * 3).toFixed(1) + 's'); sv.style.animationDelay = (-Math.random() * 4).toFixed(1) + 's';
+      });
+      /* greeting pill: shows on every page load, fades away by itself */
+      (function () {
+        var w = WISH[key], preview = /[?&]festival=/.test(location.search); if (!w) return;
+        var p = document.createElement('div'); p.className = 'fwish'; p.setAttribute('role', 'status'); p.style.setProperty('--wc', w[2]);
+        p.innerHTML = '<svg viewBox="0 0 24 24">' + G[w[1]] + '</svg><span>' + w[0] + '</span>'; document.body.appendChild(p);
+        /* visible only while the hero section is on screen; fades away once you scroll past it */
+        var hero = document.querySelector('.hero') || document.querySelector('header,section'), ready = false, tick = 0;
+        function upd() { tick = 0; if (!ready || !hero) return; var b = hero.getBoundingClientRect(); p.classList.toggle('in', b.bottom > innerHeight * .35 && b.top < innerHeight) }
+        function req() { if (!tick) tick = requestAnimationFrame(upd) }
+        addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+        setTimeout(function () { ready = true; upd() }, 1400);
+      })();
+      document.documentElement.setAttribute('data-festival', key);
+    })();
+  </script>
+  <style>
+    /* colour tint: eyes, happy arcs and a thin inner outline pick up the festival colour */
+    html[data-festival] {
+      --ft: #c6a66b
+    }
+
+    html[data-festival="christmas"] {
+      --ft: #8fc8ff
+    }
+
+    html[data-festival="newyear"] {
+      --ft: #e4c27a
+    }
+
+    html[data-festival="valentine"] {
+      --ft: #ff6b8d
+    }
+
+    html[data-festival="holi"] {
+      --ft: #e0449a
+    }
+
+    html[data-festival="diwali"] {
+      --ft: #ff9a2e
+    }
+
+    html[data-festival="easter"] {
+      --ft: #f08fb4
+    }
+
+    html[data-festival="eid"] {
+      --ft: #3fbfa8
+    }
+
+    html[data-festival="lunar"] {
+      --ft: #ef4a3f
+    }
+
+    html[data-festival="halloween"] {
+      --ft: #ff8a1f
+    }
+
+    html[data-festival] .face {
+      box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ft) 55%, transparent)
+    }
+
+    html[data-festival] .eye {
+      background: color-mix(in srgb, var(--ink) 58%, var(--ft))
+    }
+
+    html[data-festival] .happy svg {
+      stroke: color-mix(in srgb, var(--ink) 58%, var(--ft))
+    }
+
+    /* a tiny glint in each eye (twinkles) */
+    html[data-festival] .eye {
+      position: relative;
+      overflow: visible
+    }
+
+    html[data-festival] .eye::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      top: 16%;
+      width: 30%;
+      height: 22%;
+      border-radius: 50%;
+      background: var(--face);
+      opacity: .9;
+      animation: fmGlint 3.2s ease-in-out infinite
+    }
+
+    html[data-festival] .eyes.blink .eye::after,
+    html[data-festival] .eyes.squint .eye::after {
+      opacity: 0
+    }
+
+    @keyframes fmGlint {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: .9
+      }
+
+      50% {
+        transform: scale(.55);
+        opacity: .45
+      }
+    }
+
+    /* festival eye shapes (the look changes, the face does not) */
+    html[data-festival="newyear"] .eye {
+      width: 17px;
+      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+      border-radius: 0
+    }
+
+    html[data-festival="newyear"] .eye::after {
+      display: none
+    }
+
+    html[data-festival="eid"] .eye {
+      width: 15px;
+      height: 20px;
+      border-radius: 50%;
+      -webkit-mask: radial-gradient(circle at 78% 46%, transparent 38%, #000 40%);
+      mask: radial-gradient(circle at 78% 46%, transparent 38%, #000 40%)
+    }
+
+    html[data-festival="eid"] .eye::after {
+      display: none
+    }
+
+    html[data-festival="halloween"] .eye:first-child {
+      clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 3px
+    }
+
+    html[data-festival="halloween"] .eye:nth-child(2) {
+      clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 100%);
+      border-radius: 3px
+    }
+
+    html[data-festival="halloween"] .eye::after {
+      display: none
+    }
+
+    html[data-festival="easter"] .eye,
+    html[data-festival="lunar"] .eye {
+      width: 15px;
+      height: 19px;
+      border-radius: 50%
+    }
+
+    html[data-festival="holi"] .eye {
+      animation: fmHoli 6s linear infinite
+    }
+
+    @keyframes fmHoli {
+
+      0%,
+      100% {
+        background: #e0449a
+      }
+
+      20% {
+        background: #ff8a2b
+      }
+
+      40% {
+        background: #f2c61f
+      }
+
+      60% {
+        background: #27b5a6
+      }
+
+      80% {
+        background: #7b5be0
+      }
+    }
+
+    /* little accessory on the head */
+    .fm-acc {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+      width: 28px;
+      height: 20px;
+      overflow: visible;
+      transform-origin: 50% 100%
+    }
+
+    .fm-acc svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible
+    }
+
+    .fm-acc.hat {
+      top: -13px;
+      right: -1px;
+      transform: rotate(13deg)
+    }
+
+    .fm-acc.ears {
+      top: -17px;
+      left: 50%;
+      width: 30px;
+      height: 22px;
+      margin-left: -15px
+    }
+
+    .fm-acc.top {
+      top: -12px;
+      right: 3px;
+      transform: rotate(10deg)
+    }
+
+    .fm-acc.tl {
+      top: -10px;
+      left: 4px
+    }
+
+    @media(max-width:860px) {
+      .fm-acc {
+        transform-origin: 50% 100%
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      var key = document.documentElement.getAttribute('data-festival'); if (!key) return;
+      var face = document.getElementById('face'); if (!face) return;
+      var A = {
+        christmas: ['hat', '<svg viewBox="0 0 32 22"><path d="M4 18C6 8 13 2 22 3c-1.500 3 0 7 7 11 .4 2 .3 3 0 4z" fill="#e0433a"/><rect x="2" y="16" width="28" height="5" rx="2.500" fill="#f6f3ec"/><circle cx="25" cy="4.500" r="3.200" fill="#f6f3ec"/></svg>'],
+        newyear: ['hat', '<svg viewBox="0 0 32 22"><path d="M16 2l10 18H6z" fill="#c6a66b"/><path d="M11 12l10 0M13.500 7.500l5 0M8.500 16.500l15 0" stroke="#f6efe0" stroke-width="1.600" stroke-linecap="round"/><circle cx="16" cy="2.500" r="2.600" fill="#f6efe0"/></svg>'],
+        valentine: ['top', '<svg viewBox="0 0 32 22"><path d="M14 20C4 13 7 4 14 8c7-4 10 5 0 12z" fill="#ff5c7a"/><path d="M26 11c-3.500-2.500-5-6-1.500-5.500 2 .3 1.500 1.500 1.500 1.500s-.5-1.200 1.500-1.500c3.500-.5 2 3-1.500 5.500z" fill="#ff8fa3" transform="translate(1 -1)"/></svg>'],
+        holi: ['tl', '<svg viewBox="0 0 32 22"><circle cx="8" cy="12" r="4.200" fill="#e0449a"/><circle cx="17" cy="7" r="3.200" fill="#27b5a6"/><circle cx="23" cy="14" r="3.800" fill="#f2c61f"/><circle cx="14" cy="17" r="2" fill="#7b5be0"/><circle cx="28" cy="7" r="1.800" fill="#ff8a2b"/></svg>'],
+        diwali: ['top', '<svg viewBox="0 0 32 22"><g fill="#ff9a2e"><circle cx="16" cy="6" r="4"/><circle cx="16" cy="18" r="4"/><circle cx="10" cy="12" r="4"/><circle cx="22" cy="12" r="4"/><circle cx="11.800" cy="7.800" r="3.400"/><circle cx="20.200" cy="7.800" r="3.400"/><circle cx="11.800" cy="16.200" r="3.400"/><circle cx="20.200" cy="16.200" r="3.400"/></g><circle cx="16" cy="12" r="3.200" fill="#c9561d"/></svg>'],
+        easter: ['ears', '<svg viewBox="0 0 32 24"><g transform="rotate(-14 10 22)"><ellipse cx="10" cy="11" rx="4.200" ry="10" fill="#f6f3ec"/><ellipse cx="10" cy="12" rx="2" ry="6.800" fill="#f4a6c0"/></g><g transform="rotate(14 22 22)"><ellipse cx="22" cy="11" rx="4.200" ry="10" fill="#f6f3ec"/><ellipse cx="22" cy="12" rx="2" ry="6.800" fill="#f4a6c0"/></g></svg>'],
+        eid: ['top', '<svg viewBox="0 0 32 22"><path d="M22 18A9 9 0 1 1 15 3a7.200 7.200 0 0 0 7 15z" fill="#d9b66f"/><path d="M24.500 5l1 2.200 2.300.3-1.700 1.600.4 2.300-2-1.100-2 1.100.4-2.300-1.700-1.600 2.300-.3z" fill="#f2e3bd"/></svg>'],
+        lunar: ['top', '<svg viewBox="0 0 32 22"><g fill="#e0433a"><circle cx="16" cy="6" r="4.600"/><circle cx="23.500" cy="11.500" r="4.600"/><circle cx="20.600" cy="19" r="4.600"/><circle cx="11.400" cy="19" r="4.600"/><circle cx="8.500" cy="11.500" r="4.600"/></g><circle cx="16" cy="13" r="3" fill="#f2c14e"/></svg>'],
+        halloween: ['hat', '<svg viewBox="0 0 32 22"><path d="M16 1c1 5 3 9 5 13H11c2-3 4-8 5-13z" fill="#4b3a78"/><path d="M12.500 11.500h7l.6 2.500h-8.200z" fill="#ff8a1f"/><ellipse cx="16" cy="16.500" rx="13" ry="3.600" fill="#3a2d60"/></svg>']
+      };
+      var a = A[key]; if (!a) return;
+      var el = document.createElement('span'); el.className = 'fm-acc ' + a[0]; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = a[1].replace(/(\d)\.(\d)00/g, '$1.$2'); face.appendChild(el);
+    })();
+  </script>
 </body>
 
 </html>

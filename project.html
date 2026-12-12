@@ -276,19 +276,37 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
 .dt-box{padding:clamp(20px,2.4vw,30px);border:1px solid var(--hl);border-radius:30px;background:var(--tile)}
 .dt-box h3{margin:0 0 4px;font-weight:500;font-size:1.15rem;letter-spacing:-.02em}
 .dt-box>p{margin:0 0 18px;color:var(--muted);font-weight:300;font-size:.92rem}
-.dt-pal{display:flex;gap:8px;height:clamp(200px,24vw,260px)}
-.dt-sw{--c:#c6a66b;--ink:#14120d;position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:14px;border:0;border-radius:20px;background:var(--c);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:flex .6s cubic-bezier(.2,.8,.2,1),transform .4s,box-shadow .4s;box-shadow:inset 0 0 0 1px rgba(128,128,128,.22)}
-.dt-sw:hover,.dt-sw:focus-visible{flex:2.4;transform:translateY(-6px);box-shadow:0 26px 40px -22px var(--c),inset 0 0 0 1px rgba(128,128,128,.22)}
-.dt-sw b{font-weight:500;font-size:.95rem;white-space:nowrap}
-.dt-sw small{margin-top:2px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.75;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dt-sw em{position:absolute;top:12px;right:12px;font-style:normal;font-size:.7rem;padding:3px 9px;border-radius:99px;background:var(--ink);color:var(--c);opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s}
-.dt-sw:hover em,.dt-sw:focus-visible em{opacity:1;transform:none}
-.dt-tools{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.dt-tools li{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--hl);border-radius:18px;background:var(--page);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
-.dt-tools li:hover{transform:translateX(6px);border-color:color-mix(in srgb,var(--blue) 55%,var(--hl))}
-.dt-tools .ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,color-mix(in srgb,var(--blue) 80%,#fff),var(--blue));color:#14120d;font-weight:600}
-.dt-tools b{display:block;font-weight:500}
-.dt-tools span{display:block;color:var(--muted);font-weight:300;font-size:.85rem}
+/* palette v2 */
+.dt-pb{display:grid;gap:12px}
+.dt-pv{--c:#c6a66b;--ink:#14120d;position:relative;display:flex;align-items:stretch;justify-content:space-between;gap:12px;min-height:118px;border-radius:22px;background:var(--c);color:var(--ink);overflow:hidden;transition:background-color .5s,color .5s,box-shadow .5s;box-shadow:0 22px 40px -26px var(--c),inset 0 0 0 1px rgba(128,128,128,.22)}
+.dt-pv::before{content:"";position:absolute;right:-14%;bottom:-70%;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.16);pointer-events:none}
+.dt-sw{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;padding:16px 18px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dt-sw .n{font-size:1.3rem;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.dt-sw .r{font-size:.82rem;opacity:.75}
+.dt-sw .x{margin-top:6px;font:500 .8rem ui-monospace,Menlo,monospace;letter-spacing:.06em;opacity:.85}
+.dt-sw em{position:absolute;top:14px;left:18px;font-style:normal;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--ink);color:var(--c);transition:transform .3s}
+.dt-sw:hover em{transform:translateY(-2px)}
+.dt-aa{position:relative;z-index:1;align-self:center;margin-right:16px;display:grid;justify-items:center;gap:5px}
+.dt-aa b{display:grid;place-items:center;width:62px;height:62px;border-radius:18px;background:var(--ink);color:var(--c);font-size:1.5rem;font-weight:600}
+.dt-aa small{font-size:.7rem;font-weight:600;letter-spacing:.05em;white-space:nowrap}
+.dt-pv.pop .dt-aa b{animation:dtpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes dtpop{from{transform:scale(.7) rotate(-8deg)}}
+.dt-chs{display:flex;gap:6px;height:46px}
+.dt-ch{flex:1;min-width:0;display:grid;place-items:center;border:0;border-radius:14px;background:var(--c);cursor:pointer;font:inherit;font-size:.72rem;font-weight:600;letter-spacing:.04em;color:transparent;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(128,128,128,.25);transition:flex .55s cubic-bezier(.2,.8,.2,1),transform .3s,box-shadow .3s}
+.dt-ch:hover{transform:translateY(-3px)}
+.dt-ch[aria-pressed=true]{flex:2.4;color:var(--k);box-shadow:0 0 0 2px var(--page),0 0 0 4px var(--c)}
+/* tools v2 */
+.dt-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.dt-tools li{--b:#c6a66b;position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--hl);border-radius:18px;background:var(--page);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.dt-tools li::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 0 0,color-mix(in srgb,var(--b) 24%,transparent),transparent 60%);opacity:0;transition:opacity .35s}
+.dt-tools li:hover{transform:translateY(-4px);border-color:var(--b);box-shadow:0 18px 30px -20px var(--b)}
+.dt-tools li:hover::before{opacity:1}
+.dt-tools .ic{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--b);color:#fff;font-weight:700;font-size:.95rem;letter-spacing:-.02em;overflow:hidden;box-shadow:0 8px 16px -8px var(--b);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.dt-tools li:hover .ic{transform:rotate(-8deg) scale(1.1)}
+.dt-tools .ic svg{width:58%;height:58%}
+.dt-tools div{position:relative;min-width:0}
+.dt-tools b{display:block;font-weight:500;line-height:1.2}
+.dt-tools span{display:block;color:var(--muted);font-weight:300;font-size:.8rem;line-height:1.25}
 .dt-toast{position:fixed;z-index:400;left:50%;bottom:28px;translate:-50% 30px;padding:11px 20px;border-radius:99px;background:var(--text);color:var(--page);font-size:.92rem;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s,translate .4s cubic-bezier(.2,.8,.2,1)}
 .dt-toast.on{opacity:1;translate:-50% 0}
 
@@ -401,9 +419,9 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
   .dt-q:nth-child(odd),.dt-q:nth-child(even){padding:clamp(20px,2.4vw,28px)}
   .dt-core{position:relative;left:auto;top:auto;translate:none;margin:-4px auto;width:92px;height:92px;order:-1}
   .dt-map{display:flex;flex-direction:column}
-  .dt-pal{flex-wrap:wrap;height:auto}
-  .dt-sw{flex:1 1 calc(33% - 8px);height:110px}.dt-sw:hover{flex:1 1 calc(33% - 8px)}
-  .dt-sw em{display:none}
+  .dt-pv{min-height:104px}.dt-aa b{width:52px;height:52px;font-size:1.3rem}
+  .dt-chs{height:40px}.dt-ch{font-size:.62rem}
+  .dt-tools{grid-template-columns:1fr 1fr}
   .dt-ins{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){.dt-sw,.dt-note,.dt-q,.dt-core,.dt-rail .nd{transition:none}.dt-ins svg{animation:none}}
@@ -994,6 +1012,40 @@ function dtTools(p,demo){
   if(!list.length&&demo)list=['Figma','FigJam','Maze'];
   return list.map(function(t){var o=typeof t==='object'?t:{name:t};o.use=o.use||DT_TOOLUSE[String(o.name).toLowerCase()]||'';return o}).slice(0,8);
 }
+function dtLum(h){var n=parseInt(h.slice(1),16);return [n>>16,(n>>8)&255,n&255].map(function(c){c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)}).reduce(function(a,c,i){return a+c*[.2126,.7152,.0722][i]},0)}
+function dtCR(h){var a=dtLum(h),b=dtLum(dtInk(h));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
+function dtGrade(r){return r>=7?'AAA':r>=4.5?'AA':r>=3?'AA large':'Low'}
+var DT_LOGO={
+ figma:{bg:'#1E1E1E',svg:'<svg viewBox="0 0 24 36"><path fill="#F24E1E" d="M12 0H6a6 6 0 0 0 0 12h6z"/><path fill="#FF7262" d="M12 0h6a6 6 0 0 1 0 12h-6z"/><path fill="#A259FF" d="M12 12H6a6 6 0 0 0 0 12h6z"/><circle fill="#1ABCFE" cx="18" cy="18" r="6"/><path fill="#0ACF83" d="M6 36a6 6 0 0 0 6-6v-6H6a6 6 0 0 0 0 12z"/></svg>'},
+ figjam:{bg:'#9747FF',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v10l-6 6H4z"/><path d="M14 20v-6h6"/></svg>'},
+ maze:{bg:'#4D3DF7',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V5l7 8 7-8v14"/></svg>'},
+ notion:{bg:'#fff',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 16V8l6 8V8"/></svg>'},
+ miro:{bg:'#FFD02F',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#050038" stroke-width="2.4" stroke-linecap="round"><path d="M5 18V8m0 3a3 3 0 0 1 6 0v7m0-7a3 3 0 0 1 6 0v7"/></svg>'},
+ photoshop:{bg:'#001E36',t:'<i style="font-style:normal;color:#31A8FF">Ps</i>'},
+ illustrator:{bg:'#330000',t:'<i style="font-style:normal;color:#FF9A00">Ai</i>'},
+ protopie:{bg:'#171717',t:'<i style="font-style:normal;color:#FF6B57">Pp</i>'},
+ framer:{bg:'#000',svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M5 3h14v6h-7zM5 9h7l7 6h-7v6l-7-6z"/></svg>'},
+ zeplin:{bg:'#FDBD39',t:'<i style="font-style:normal;color:#3b2a00">Z</i>'},
+ jira:{bg:'#0052CC',svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l9 9-9 9-9-9z" opacity=".55"/><path d="M12 7l4 4-4 4-4-4z"/></svg>'},
+ slack:{bg:'#fff',svg:'<svg viewBox="0 0 24 24"><rect x="2" y="9" width="9" height="3.4" rx="1.7" fill="#36C5F0"/><rect x="13" y="11.6" width="9" height="3.4" rx="1.7" fill="#2EB67D"/><rect x="9" y="2" width="3.4" height="9" rx="1.7" fill="#ECB22E"/><rect x="11.6" y="13" width="3.4" height="9" rx="1.7" fill="#E01E5A"/></svg>'},
+ 'google analytics':{bg:'#fff',svg:'<svg viewBox="0 0 24 24"><rect x="15" y="3" width="5" height="18" rx="2.5" fill="#F9AB00"/><rect x="9.5" y="10" width="5" height="11" rx="2.5" fill="#E37400"/><circle cx="5.5" cy="18.5" r="2.7" fill="#E37400"/></svg>'},
+ hotjar:{bg:'#FD3A5C',t:'<i style="font-style:normal;color:#fff">hj</i>'},
+ lottie:{bg:'#00DDB3',t:'<i style="font-style:normal;color:#003d33">Lo</i>'},
+ principle:{bg:'#FF4D6D',t:'<i style="font-style:normal;color:#fff">Pr</i>'}
+};
+DT_LOGO.analytics=DT_LOGO['google analytics'];DT_LOGO['adobe photoshop']=DT_LOGO.photoshop;DT_LOGO['adobe illustrator']=DT_LOGO.illustrator;
+function dtLogo(n){var k=String(n).toLowerCase().trim(),l=DT_LOGO[k];
+  if(l)return {bg:l.bg,html:l.svg||l.t};
+  var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%360;   /* unknown tool: colour + initials from its name */
+  return {bg:'hsl('+h+' 55% 42%)',html:esc(String(n).trim().slice(0,2).replace(/^./,function(c){return c.toUpperCase()}))}}
+function dtPV(c){var r=dtCR(c.hex);
+  return '<div class="dt-pv" style="--c:'+c.hex+';--ink:'+dtInk(c.hex)+'"><button class="dt-sw" type="button" data-hex="'+c.hex+'" aria-label="Copy '+esc(c.name)+' '+c.hex+'"><em>Copy</em><span class="n">'+esc(c.name)+'</span><span class="r">'+esc(c.role||'Brand colour')+'</span><span class="x">'+c.hex.toUpperCase()+'</span></button><div class="dt-aa" title="Contrast of text on this colour"><b>Aa</b><small>'+dtGrade(r)+' · '+r.toFixed(1)+'</small></div></div>'}
+function dtPalHTML(pal){
+  return '<div class="dt-box"><h3>Colour palette</h3><p>Pick a swatch to preview it. Tap the big one to copy its code.</p><div class="dt-pb">'+dtPV(pal[0])+
+   '<div class="dt-chs" role="group" aria-label="Palette colours">'+pal.map(function(x,i){return '<button type="button" class="dt-ch" data-hex="'+x.hex+'" data-name="'+esc(x.name)+'" data-role="'+esc(x.role)+'" style="--c:'+x.hex+';--k:'+dtInk(x.hex)+'" aria-pressed="'+(i===0)+'" aria-label="Preview '+esc(x.name)+' '+x.hex+'">'+x.hex.toUpperCase()+'</button>'}).join('')+'</div></div></div>'}
+function dtToolsHTML(tl){
+  return '<div class="dt-box"><h3>Tools used</h3><p>What I worked with on this project.</p><ul class="dt-tools">'+tl.map(function(t){var l=dtLogo(t.name);
+   return '<li style="--b:'+l.bg+'"><span class="ic" aria-hidden="true">'+l.html+'</span><div><b>'+esc(t.name)+'</b>'+(t.use?'<span>'+esc(t.use)+'</span>':'')+'</div></li>'}).join('')+'</ul></div>'}
 function dtLi(a){return (a||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')}
 var DT_IC={says:'<path d="M5 5h14v10H10l-5 4z"/>',thinks:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',does:'<path d="M9 11V5a1.5 1.5 0 0 1 3 0v5m0-1a1.5 1.5 0 0 1 3 0v2m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a1.5 1.5 0 0 1 2.5-1.5L9 15"/>',feels:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/>'};
 /* ---------- STAGE 2 · DEFINE ----------
@@ -1190,8 +1242,8 @@ function processHTML(p){
   /* toolkit (each box only if it has content) */
   if(pal.length||tl.length){
     h+='<div class="dt-kit cs-rv'+(pal.length&&tl.length?'':' one')+'">'+
-     (pal.length?'<div class="dt-box"><h3>Colour palette</h3><p>Hover to explore, tap a colour to copy its code.</p><div class="dt-pal">'+
-       pal.map(function(c){return '<button class="dt-sw" type="button" data-hex="'+c.hex+'" style="--c:'+c.hex+';--ink:'+dtInk(c.hex)+'" aria-label="Copy '+esc(c.name)+' '+c.hex+'"><em>Copy</em><b>'+esc(c.name)+'</b><small>'+c.hex+'</small></button>'}).join('')+'</div></div>':'')+
+     (pal.length?dtPalHTML(pal):'')+
+       (tl.length?dtToolsHTML(tl):'')+'</div>';
      (tl.length?'<div class="dt-box"><h3>Tools used</h3><p>What I worked with on this project.</p><ul class="dt-tools">'+
        tl.map(function(t){return '<li><span class="ic">'+esc(String(t.name).charAt(0).toUpperCase())+'</span><div><b>'+esc(t.name)+'</b>'+(t.use?'<span>'+esc(t.use)+'</span>':'')+'</div></li>'}).join('')+'</ul></div>':'')+'</div>';
   }
@@ -1262,6 +1314,17 @@ function initProcess(p){
     function done(){toast.textContent='Copied '+hx;toast.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('on')},1600)}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(hx).then(done,done);
     else{var ta=document.createElement('textarea');ta.value=hx;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove();done()}});
+      /* palette: preview a swatch */
+  function dtPick(c){var box=c.closest('.dt-pb'),pv=box.querySelector('.dt-pv'),hx=c.dataset.hex,r=dtCR(hx),sw=pv.querySelector('.dt-sw');
+    [].forEach.call(box.querySelectorAll('.dt-ch'),function(x){x.setAttribute('aria-pressed',x===c)});
+    pv.style.setProperty('--c',hx);pv.style.setProperty('--ink',dtInk(hx));
+    sw.dataset.hex=hx;sw.setAttribute('aria-label','Copy '+c.dataset.name+' '+hx);
+    pv.querySelector('.n').textContent=c.dataset.name;pv.querySelector('.r').textContent=c.dataset.role||'Brand colour';pv.querySelector('.x').textContent=hx.toUpperCase();
+    pv.querySelector('.dt-aa small').textContent=dtGrade(r)+' · '+r.toFixed(1);
+    pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop')}
+  sec.addEventListener('click',function(e){var c=e.target.closest('.dt-ch');if(c)dtPick(c)});
+  sec.addEventListener('mouseover',function(e){var c=e.target.closest('.dt-ch');if(c&&c.getAttribute('aria-pressed')!=='true')dtPick(c)});
+  sec.addEventListener('focusin',function(e){var c=e.target.closest&&e.target.closest('.dt-ch');if(c&&c.getAttribute('aria-pressed')!=='true')dtPick(c)});
 }
 
 function leave(href,bg){ /* colour wipe up from the bottom, then open the next page */
