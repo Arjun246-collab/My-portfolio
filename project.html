@@ -671,6 +671,27 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
   -webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
   border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px rgba(0,0,0,.25)}
 .dt-cf .lb.r{background:linear-gradient(145deg,rgba(198,166,107,.4),rgba(198,166,107,.12));border-color:rgba(230,205,150,.6);color:#fff3d6}
+
+/* palette · flat and clean (no glass) — same layout, same colours */
+.dt-pv{box-shadow:none;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);transition:background-color .5s,color .5s}
+.dt-pv::before,.dt-pv::after{display:none}
+.dt-sw em{background:var(--ink);color:var(--c);border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dt-sw:hover em{background:var(--ink)}
+.dt-aa b{background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.dt-ch{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 16%,transparent)}
+.dt-ch::before{display:none}
+.dt-ch[aria-pressed=true]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 16%,transparent),0 0 0 2px var(--page),0 0 0 3.5px var(--c)}
+.dt-ch:hover{transform:translateY(-2px)}
+/* tints & shades ramp: fans out from the picked colour, tap a step to copy it */
+.dt-ramp{display:flex;align-items:center;gap:4px;height:22px;margin:-2px 2px 0}
+.dt-rs{position:relative;flex:1;height:12px;border:0;padding:0;border-radius:6px;background:var(--s);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.09);
+  transition:height .25s cubic-bezier(.3,1.5,.5,1),transform .25s;animation:dtrs .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*38ms)}
+.dt-rs.base{height:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.09),0 0 0 2px var(--page),0 0 0 3px color-mix(in srgb,var(--text) 55%,transparent)}
+.dt-rs:hover,.dt-rs:focus-visible{height:22px;outline:0;transform:translateY(-1px)}
+.dt-rs::after{content:attr(data-hex);position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 4px;padding:3px 8px;border-radius:99px;background:var(--text);color:var(--page);font:500 .66rem ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,translate .25s}
+.dt-rs:hover::after,.dt-rs:focus-visible::after{opacity:1;translate:-50% 0}
+@keyframes dtrs{from{transform:scaleX(.2) scaleY(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dt-rs{animation:none}}
 </style>
 </head>
 <body>
@@ -1138,10 +1159,12 @@ function dtLogo(n){var k=String(n).toLowerCase().trim(),l=DT_LOGO[k];
   if(l)return {bg:l.bg,html:l.svg||l.t};
   var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%360;   /* unknown tool: colour + initials from its name */
   return {bg:'hsl('+h+' 55% 42%)',html:esc(String(n).trim().slice(0,2).replace(/^./,function(c){return c.toUpperCase()}))}}
+function dtMix(h,t,k){var n=parseInt(h.slice(1),16),a=[n>>16,(n>>8)&255,n&255],b=t?255:0;return '#'+a.map(function(c){var v=Math.round(c+(b-c)*k);return (v<16?'0':'')+v.toString(16)}).join('')}
+function dtRamp(hx){var st=[[1,.8],[1,.6],[1,.4],[1,.2],null,[0,.15],[0,.3],[0,.45],[0,.6]];return st.map(function(q,i){var c=q?dtMix(hx,q[0],q[1]):hx;return '<button type="button" class="dt-rs'+(q?'':' base')+'" data-hex="'+c+'" style="--s:'+c+';--i:'+i+'" aria-label="Copy '+c.toUpperCase()+'"></button>'}).join('')}
 function dtPV(c){var r=dtCR(c.hex);
   return '<div class="dt-pv" style="--c:'+c.hex+';--ink:'+dtInk(c.hex)+'"><button class="dt-sw" type="button" data-hex="'+c.hex+'" aria-label="Copy '+esc(c.name)+' '+c.hex+'"><em>Copy</em><span class="n">'+esc(c.name)+'</span><span class="r">'+esc(c.role||'Brand colour')+'</span><span class="x">'+c.hex.toUpperCase()+'</span></button><div class="dt-aa" title="Contrast of text on this colour"><b>Aa</b><small>'+dtGrade(r)+' · '+r.toFixed(1)+'</small></div></div>'}
 function dtPalHTML(pal){
-  return '<div class="dt-box"><h3>Colour palette</h3><p>Pick a swatch to preview it. Tap the big one to copy its code.</p><div class="dt-pb">'+dtPV(pal[0])+
+  return '<div class="dt-box"><h3>Colour palette</h3><p>Pick a swatch to preview it. Tap the big one to copy its code.</p><div class="dt-pb">'+dtPV(pal[0])+'<div class="dt-ramp" aria-label="Tints and shades">'+dtRamp(pal[0].hex)+'</div>'+
    '<div class="dt-chs" role="group" aria-label="Palette colours">'+pal.map(function(x,i){return '<button type="button" class="dt-ch" data-hex="'+x.hex+'" data-name="'+esc(x.name)+'" data-role="'+esc(x.role)+'" style="--c:'+x.hex+';--k:'+dtInk(x.hex)+'" aria-pressed="'+(i===0)+'" aria-label="Preview '+esc(x.name)+' '+x.hex+'">'+x.hex.toUpperCase()+'</button>'}).join('')+'</div></div></div>'}
 function dtToolsHTML(tl){
   return '<div class="dt-box"><h3>Tools used</h3><p>What I worked with on this project.</p><ul class="dt-tools">'+tl.map(function(t){var l=dtLogo(t.name);
@@ -1410,7 +1433,7 @@ function initProcess(p){
     w.addEventListener('mouseleave',clr)});
   /* copy a colour */
   var toast=document.createElement('div');toast.className='dt-toast';toast.setAttribute('role','status');document.body.appendChild(toast);var tm;
-  sec.addEventListener('click',function(e){var b=e.target.closest('.dt-sw');if(!b)return;var hx=b.dataset.hex;
+  sec.addEventListener('click',function(e){var b=e.target.closest('.dt-sw,.dt-rs');if(!b)return;var hx=b.dataset.hex;
     function done(){toast.textContent='Copied '+hx;toast.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('on')},1600)}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(hx).then(done,done);
     else{var ta=document.createElement('textarea');ta.value=hx;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove();done()}});
@@ -1421,6 +1444,7 @@ function initProcess(p){
     sw.dataset.hex=hx;sw.setAttribute('aria-label','Copy '+c.dataset.name+' '+hx);
     pv.querySelector('.n').textContent=c.dataset.name;pv.querySelector('.r').textContent=c.dataset.role||'Brand colour';pv.querySelector('.x').textContent=hx.toUpperCase();
     pv.querySelector('.dt-aa small').textContent=dtGrade(r)+' · '+r.toFixed(1);
+    var rm=box.querySelector('.dt-ramp');if(rm)rm.innerHTML=dtRamp(hx);
     pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop')}
   sec.addEventListener('click',function(e){var c=e.target.closest('.dt-ch');if(c)dtPick(c)});
   sec.addEventListener('mouseover',function(e){var c=e.target.closest('.dt-ch');if(c&&c.getAttribute('aria-pressed')!=='true')dtPick(c)});
