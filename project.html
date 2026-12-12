@@ -1063,6 +1063,57 @@ var DT_AI={
 for(var k in DT_AI)DT_LOGO[k]=DT_AI[k];
 [['chat gpt','chatgpt'],['gpt','chatgpt'],['gpt-4','chatgpt'],['gpt-5','chatgpt'],['openai','chatgpt'],['claude ai','claude'],['claude code','claude'],['anthropic','claude'],['bard','gemini'],['google gemini','gemini'],['microsoft copilot','copilot'],['dalle','dall-e'],['dall·e','dall-e'],['leonardo ai','leonardo'],['adobe firefly','firefly'],['notion ai','notion'],['v0.dev','v0'],['bolt.new','bolt'],['runway ml','runway'],['huggingface','hugging face'],['pplx','perplexity']].forEach(function(a){DT_LOGO[a[0]]=DT_LOGO[a[1]]});
 Object.assign(DT_TOOLUSE,{chatgpt:'Research & ideation','chat gpt':'Research & ideation',claude:'Writing, research & analysis','claude ai':'Writing, research & analysis','claude code':'Building & coding',gemini:'Research & multimodal ideas',midjourney:'Concept images & moodboards',copilot:'Drafting & assistance',perplexity:'Fast cited research',cursor:'AI-assisted coding',v0:'UI generation',lovable:'App prototyping',bolt:'App prototyping',runway:'AI video & motion',firefly:'Generative imagery','dall-e':'Image generation','stable diffusion':'Image generation',deepseek:'Research & reasoning',grok:'Research & chat'});
+/* ===== Development tools ===== */
+function dtT(c,s,txt){return {bg:c,t:'<i style="font-style:normal;color:'+(s||'#fff')+'">'+txt+'</i>'}}
+var DT_DEV={
+ 'vs code':{bg:'#0078D4',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M17 3l4 2v14l-4 2L7 12z"/><path d="M7 12l-4 3.5M7 12L3 8.5"/></svg>'},
+ git:{bg:'#F05032',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><path d="M9.5 10.8v3M10.7 10l2.6 1.2"/><circle cx="9.5" cy="9.5" r="1.3" fill="#fff"/><circle cx="9.5" cy="15" r="1.3" fill="#fff"/><circle cx="14.5" cy="12" r="1.3" fill="#fff"/></svg>'},
+ github:{bg:'#161B22',svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 .3C5.4.3 0 5.7 0 12.3c0 5.3 3.4 9.800 8.200 11.400.6.100.8-.300.8-.600v-2c-3.300.700-4-1.600-4-1.600-.5-1.400-1.300-1.700-1.300-1.700-1.100-.700.100-.700.100-.700 1.200.100 1.800 1.200 1.800 1.200 1.100 1.800 2.800 1.300 3.500 1 .1-.800.4-1.300.8-1.600-2.700-.3-5.500-1.300-5.500-5.900 0-1.300.5-2.400 1.200-3.200-.1-.3-.5-1.500.1-3.200 0 0 1-.3 3.300 1.200a11.500 11.500 0 0 1 6 0c2.300-1.500 3.300-1.200 3.300-1.200.7 1.700.2 2.900.1 3.200.8.800 1.200 1.900 1.200 3.200 0 4.600-2.800 5.600-5.500 5.900.4.400.8 1.100.8 2.200v3.300c0 .3.2.7.8.6A12 12 0 0 0 24 12.300C24 5.700 18.600.3 12 .3"/></svg>'},
+ gitlab:{bg:'#FC6D26',svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21.500L3 14.500 5.500 5.500l3 6h7l3-6L21 14.500z"/></svg>'},
+ bitbucket:dtT('#0052CC','#fff','Bb'),
+ docker:{bg:'#2496ED',svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M2 12h19.500c.6 4-3.500 8-9.500 8S2.500 16.500 2 12z"/><rect x="5" y="8.500" width="2.800" height="2.800"/><rect x="8.800" y="8.500" width="2.800" height="2.800"/><rect x="12.600" y="8.500" width="2.800" height="2.800"/><rect x="8.800" y="5" width="2.800" height="2.800"/><rect x="12.600" y="5" width="2.800" height="2.800"/></svg>'},
+ 'node.js':{bg:'#339933',svg:'<svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" d="M12 2.500l8 4.600v9.800l-8 4.600-8-4.600V7.100z"/><text x="12" y="15" font-size="7.500" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">JS</text></svg>'},
+ npm:dtT('#CB3837','#fff','npm'),
+ react:{bg:'#20232A',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#61DAFB" stroke-width="1.2"><circle cx="12" cy="12" r="1.8" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>'},
+ vue:{bg:'#fff',svg:'<svg viewBox="0 0 24 24"><path fill="#41B883" d="M2 3h4.500L12 12.500 17.500 3H22L12 20.500z"/><path fill="#35495E" d="M6.500 3H10l2 3.500L14 3h3.500L12 12.500z"/></svg>'},
+ angular:{bg:'#DD0031',svg:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2L3 5.500l1.500 12L12 22l7.500-4.500 1.500-12z" opacity=".95"/><path fill="#DD0031" d="M12 6.500L8 15.500h1.600l.8-2h3.200l.8 2H16zm0 3.300l1.100 2.700h-2.200z"/></svg>'},
+ 'next.js':{bg:'#000',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 16V8l7 9M16 8v4"/></svg>'},
+ svelte:dtT('#FF3E00','#fff','Sv'),
+ typescript:dtT('#3178C6','#fff','TS'),
+ javascript:dtT('#F7DF1E','#1b1b1b','JS'),
+ html:dtT('#E34F26','#fff','&lt;/&gt;'),
+ css:dtT('#1572B6','#fff','CSS'),
+ sass:dtT('#CC6699','#fff','Sa'),
+ tailwind:{bg:'#0F172A',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"><path d="M3 9.500c2-4 5-4 7.500-2s5 2 7.500-2M3 16c2-4 5-4 7.500-2s5 2 7.500-2"/></svg>'},
+ bootstrap:dtT('#7952B3','#fff','B'),
+ vite:{bg:'#fff',svg:'<svg viewBox="0 0 24 24"><path fill="#9F7AEA" d="M21 4L12 21 3 4l9 2z"/><path fill="#FFC53D" d="M16 3.500l-6.500 1.300L9 12l3-.5z"/></svg>'},
+ webpack:dtT('#8DD6F9','#0b3a55','Wp'),
+ python:{bg:'#fff',svg:'<svg viewBox="0 0 24 24"><path fill="#3776AB" d="M12 2c-4 0-4 1.700-4 3v2h4v1H6.500C4 8 3 10 3 12.500S4 17 6.500 17H8v-2.500c0-1.500 1.200-2.500 3-2.500h4c1.500 0 2.500-1 2.500-2.500V5c0-1.700-1.500-3-5.500-3z"/><path fill="#FFD43B" d="M12 22c4 0 4-1.700 4-3v-2h-4v-1h5.500c2.500 0 3.500-2 3.500-4.500S20 7 17.500 7H16v2.500c0 1.500-1.200 2.500-3 2.500H9c-1.500 0-2.500 1-2.500 2.500V19c0 1.700 1.500 3 5.500 3z"/></svg>'},
+ java:dtT('#fff','#E76F00','Ja'),
+ php:dtT('#777BB4','#fff','php'),
+ 'c#':dtT('#512BD4','#fff','C#'),
+ go:dtT('#00ADD8','#fff','Go'),
+ swift:dtT('#F05138','#fff','Sw'),
+ kotlin:dtT('#7F52FF','#fff','Kt'),
+ flutter:dtT('#02569B','#fff','Fl'),
+ laravel:dtT('#FF2D20','#fff','La'),
+ wordpress:dtT('#21759B','#fff','W'),
+ postman:dtT('#FF6C37','#fff','Pm'),
+ vercel:{bg:'#000',svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4l9 16H3z"/></svg>'},
+ netlify:dtT('#00C7B7','#fff','Nl'),
+ firebase:{bg:'#fff',svg:'<svg viewBox="0 0 24 24"><path fill="#FF6F00" d="M5 18l2-14 3.500 6.500L12.500 7 19 18l-7 3.500z"/><path fill="#FFCA28" d="M5 18l2-14 3.500 6.500z"/></svg>'},
+ supabase:{bg:'#1C1C1C',svg:'<svg viewBox="0 0 24 24" fill="#3ECF8E"><path d="M13.500 2L4 13.500h7L10.500 22 20 10.500h-7z"/></svg>'},
+ mongodb:{bg:'#fff',svg:'<svg viewBox="0 0 24 24"><path fill="#47A248" d="M12 2c2.500 3 5 6 5 10 0 3-2 5.500-4.500 6.500L12 22l-.5-3.500C9 17.500 7 15 7 12c0-4 3-7 5-10z"/></svg>'},
+ mysql:dtT('#00758F','#fff','My'),
+ postgresql:dtT('#336791','#fff','Pg'),
+ aws:dtT('#232F3E','#FF9900','aws'),
+ terminal:{bg:'#111',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l5 5-5 5M12 18h7"/></svg>'},
+ trello:{bg:'#0052CC',svg:'<svg viewBox="0 0 24 24" fill="#fff"><rect x="5" y="5" width="6" height="14" rx="1.500"/><rect x="13" y="5" width="6" height="9" rx="1.500"/></svg>'},
+ devtools:dtT('#4285F4','#fff','Dev')
+};
+for(var dk in DT_DEV)DT_LOGO[dk]=DT_DEV[dk];
+[['vscode','vs code'],['visual studio code','vs code'],['vs-code','vs code'],['code','vs code'],['node','node.js'],['nodejs','node.js'],['react.js','react'],['reactjs','react'],['react native','react'],['nextjs','next.js'],['next','next.js'],['vue.js','vue'],['vuejs','vue'],['angularjs','angular'],['tailwind css','tailwind'],['tailwindcss','tailwind'],['ts','typescript'],['js','javascript'],['html5','html'],['html/css','html'],['css3','css'],['scss','sass'],['postgres','postgresql'],['mongo','mongodb'],['amazon web services','aws'],['github desktop','github'],['git hub','github'],['git lab','gitlab'],['chrome devtools','devtools'],['dev tools','devtools'],['cmd','terminal'],['command line','terminal'],['powershell','terminal'],['bash','terminal'],['golang','go'],['csharp','c#'],['.net','c#']].forEach(function(a){DT_LOGO[a[0]]=DT_LOGO[a[1]]});
+Object.assign(DT_TOOLUSE,{'vs code':'Writing & debugging code',vscode:'Writing & debugging code',git:'Version control',github:'Code hosting & collaboration',gitlab:'Code hosting & CI',docker:'Containers & environments','node.js':'Back-end runtime',npm:'Packages',react:'Component-based UI',vue:'Component-based UI',angular:'App framework','next.js':'React framework',typescript:'Typed JavaScript',javascript:'Interactivity & logic',html:'Page structure',css:'Styling & layout',tailwind:'Utility-first styling',bootstrap:'Responsive layout',vite:'Fast dev server & build',python:'Scripting & data',postman:'API testing',vercel:'Hosting & deploys',netlify:'Hosting & deploys',firebase:'Back-end & auth',supabase:'Database & auth',mongodb:'Database',mysql:'Database',postgresql:'Database',aws:'Cloud hosting',terminal:'Command line',devtools:'Debugging in the browser',wordpress:'CMS',trello:'Task boards'});
 /* Stitch (Google's AI UI design tool) */
 DT_LOGO.stitch={bg:'#1A73E8',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path stroke-dasharray="3 3.2" d="M16.5 7.5C15.5 5.5 13.5 5 12 5c-2.2 0-4 1.2-4 3s1.6 2.5 4 3.2c2.4.7 4 1.4 4 3.3 0 1.8-1.8 3-4 3-1.5 0-3.5-.5-4.5-2.5"/></svg>'};
 DT_LOGO['google stitch']=DT_LOGO.stitch;DT_LOGO['stitch ai']=DT_LOGO.stitch;
