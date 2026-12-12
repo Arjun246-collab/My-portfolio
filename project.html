@@ -706,6 +706,9 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
 .dt-all:hover{background:color-mix(in srgb,var(--text) 9%,transparent)}
 .dt-all svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dt-vn{min-height:1.1em;font-size:.74rem;color:color-mix(in srgb,var(--text) 62%,transparent)}
+/* "Before" label follows the picture behind it: white text on dark areas, dark text on light areas */
+.dt-cf .lb.l{transition:color .3s,background .3s,border-color .3s,box-shadow .3s,opacity .25s,transform .25s}
+.dt-cf .lb.l[data-t="d"]{color:#14120d;background:linear-gradient(145deg,rgba(255,255,255,.74),rgba(255,255,255,.46));border-color:rgba(20,18,13,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 14px rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
@@ -1277,9 +1280,22 @@ function cmpHTML(I,sub){
      '<span class="lb l">'+esc(b)+'</span><span class="lb r">'+esc(a)+'</span><span class="hd"><i>'+chev+'</i></span></div>'+
      '<figcaption><em>'+(i<9?'0':'')+(i+1)+'</em>'+esc(x.title||'')+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</figcaption></figure>'}).join('')+'</div>';
 }
+/* "Before" label: switches between white and dark text depending on the picture behind it */
+function dtToneInit(f){var lb=f.querySelector('.lb.l'),im=f.querySelector('img.bf');if(!lb||!im)return;
+  var probe=new Image(),tm;probe.crossOrigin='anonymous';
+  function tone(){try{var W=f.clientWidth,H=f.clientHeight,iw=probe.naturalWidth,ih=probe.naturalHeight;if(!W||!H||!iw)return;
+    var k=64/W,cw=64,ch=Math.max(1,Math.round(H*k)),c=document.createElement('canvas');c.width=cw;c.height=ch;var x=c.getContext('2d',{willReadFrequently:true}),sc=Math.max(W/iw,H/ih),dw=iw*sc,dh=ih*sc;
+    x.drawImage(probe,(W-dw)/2*k,(H-dh)/2*k,dw*k,dh*k);
+    var rx=Math.max(0,Math.floor(lb.offsetLeft*k)),ry=Math.max(0,Math.floor(lb.offsetTop*k)),rw=Math.max(1,Math.min(cw-rx,Math.ceil(lb.offsetWidth*k))),rh=Math.max(1,Math.min(ch-ry,Math.ceil(lb.offsetHeight*k)));
+    var d=x.getImageData(rx,ry,rw,rh).data,t=0,n=0;
+    for(var i=0;i<d.length;i+=4){var q=[d[i],d[i+1],d[i+2]].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});t+=.2126*q[0]+.7152*q[1]+.0722*q[2];n++}
+    lb.dataset.t=(t/n)>.3?'d':'l'}catch(e){/* picture can't be read (no CORS): keep the default white label */}}
+  probe.onload=tone;probe.src=im.getAttribute('src');
+  window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(tone,150)})}
 function initCompare(){
   [].forEach.call(document.querySelectorAll('.dt-cf'),function(f){
     var drag=false,sx=0,sy=0,mode='',busy=0;
+    dtToneInit(f);
     function set(v){v=Math.max(0,Math.min(100,v));f.style.setProperty('--cp',v+'%');f.setAttribute('aria-valuenow',Math.round(v));f.classList.toggle('hl',v<16);f.classList.toggle('hr',v>84)}
     function at(e){var r=f.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
     function used(){f.classList.add('used');busy++}
