@@ -15,9 +15,9 @@
   var css=[
   ':root{--sbd-w:0px}',
   '.sbd{--sa:var(--blue,#c6a66b);--sb:var(--page,#fff);--sl:var(--hl,rgba(130,130,130,.35));--si:var(--ink,var(--text,#14120d));--sm:color-mix(in srgb,var(--si) 55%,transparent);',
-  'position:fixed;right:0;top:76px;bottom:0;z-index:9990;',
+  'position:fixed;right:0;top:0;bottom:0;z-index:9990;',
   'display:flex;flex-direction:column;align-items:center;gap:12px;',
-  'width:'+W+'px;padding:8px 0 18px;',
+  'width:'+W+'px;padding:18px 0;',
   'box-sizing:border-box;border-radius:0;',
   'background:transparent;pointer-events:none;',
   'opacity:0;translate:14px 0;',
