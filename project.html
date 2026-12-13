@@ -371,21 +371,26 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
 .dt-note.in{animation:csFade .9s cubic-bezier(.2,.8,.2,1) backwards}
 
 /* persona */
-.dt-per{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);border:1px solid var(--hl);border-radius:34px;overflow:hidden;background:var(--tile)}
-.dt-pl{position:relative;padding:clamp(24px,3vw,38px);background:linear-gradient(150deg,color-mix(in srgb,var(--blue) 70%,#fff),var(--blue) 55%,color-mix(in srgb,var(--blue) 55%,#000));color:#14120d;overflow:hidden}
-.dt-pl::after{content:"";position:absolute;right:-40px;bottom:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.22)}
-.dt-av{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#14120d;color:var(--blue);font-weight:600;font-size:2rem;box-shadow:0 0 0 6px rgba(255,255,255,.35)}
-.dt-pl h4{margin:20px 0 2px;font-weight:600;font-size:1.9rem;letter-spacing:-.03em}
-.dt-pl p{margin:0;font-weight:400;opacity:.8}
-.dt-pl blockquote{position:relative;z-index:1;margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(20,18,13,.25);font-weight:500;font-size:1.08rem;line-height:1.45}
-.dt-pr{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,30px);padding:clamp(24px,3vw,38px)}
-.dt-pr h5{margin:0 0 12px;font-weight:500;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-.dt-pr ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.dt-pr li{position:relative;padding-left:22px;font-weight:300;line-height:1.5}
-.dt-pr li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--blue)}
-.dt-pr .x li::before{background:none;border:2px solid var(--muted);width:8px;height:8px}
+.dt-per{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:12px;padding:12px;border:1px solid var(--hl);border-radius:14px;background:var(--tile)}
+.dt-pl{position:relative;display:flex;flex-direction:column;padding:clamp(24px,3vw,36px);border-radius:10px;background:linear-gradient(165deg,color-mix(in srgb,var(--blue) 24%,var(--page)),color-mix(in srgb,var(--blue) 7%,var(--page)));overflow:hidden}
+.dt-pl::before{content:"“";position:absolute;right:18px;top:-6px;font-family:Georgia,serif;font-size:9rem;line-height:1;color:color-mix(in srgb,var(--blue) 30%,transparent);pointer-events:none}
+.dt-av{position:relative;display:grid;place-items:center;width:76px;height:76px;margin:2px 0 0 6px;border-radius:50%;background:var(--blue);color:#14120d;font-weight:600;font-size:1.9rem;outline:1.5px dashed color-mix(in srgb,var(--blue) 70%,transparent);outline-offset:6px}
+.dt-pl h4{margin:26px 0 4px;font-weight:600;font-size:1.7rem;letter-spacing:-.03em}
+.dt-pl p{margin:0;font-weight:400;font-size:.92rem;color:var(--muted)}
+.dt-pl blockquote{position:relative;z-index:1;margin:auto 0 0;padding:20px 0 0 16px;border-left:3px solid var(--blue);font-weight:400;font-size:1.02rem;line-height:1.5;font-style:italic}
+.dt-pl p+blockquote,.dt-pl h4+blockquote{margin-top:28px}
+.dt-pr{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.dt-pr>div{padding:clamp(18px,2.2vw,26px);border:1px solid var(--hl);border-radius:10px;background:var(--page)}
+.dt-pr h5{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-weight:500;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
+.dt-pr h5::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--blue)}
+.dt-pr .x h5::before{background:var(--muted)}
+.dt-pr ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.dt-pr li{position:relative;padding-left:30px;font-weight:300;line-height:1.5}
+.dt-pr li::before{content:"✓";position:absolute;left:0;top:.1em;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:color-mix(in srgb,var(--blue) 22%,transparent);color:var(--text);font-size:.7rem;font-weight:700}
+.dt-pr .x li::before{content:"✕";background:color-mix(in srgb,var(--muted) 18%,transparent);color:var(--muted);font-size:.62rem}
 .dt-pr .w{grid-column:1/-1}
 .dt-pr .w .dt-chips{margin:0}
+.dt-pr .w .dt-chips span{border-radius:7px;background:color-mix(in srgb,var(--blue) 10%,transparent)}
 
 /* empathy map */
 .dt-map{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px}
