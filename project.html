@@ -754,7 +754,9 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
 .dt-cf[data-side="b"] .lb.r,.dt-cf[data-side="a"] .lb.l{opacity:.72}
 .dt-cf .lb:hover{transform:translateY(-2px);opacity:1}
 .dt-cf .lb:focus-visible{outline:2px solid #c6a66b;outline-offset:3px}
-.dt-cf.hl .lb.l,.dt-cf.hr .lb.r{pointer-events:none}
+/* the label of the hidden side stays visible (dimmed) so you can always jump back */
+.dt-cf.hl .lb.l,.dt-cf.hr .lb.r{opacity:.72;transform:none;pointer-events:auto}
+.dt-cf.hr .lb.r{background:linear-gradient(145deg,rgba(58,44,16,.78),rgba(58,44,16,.58));border-color:rgba(230,205,150,.7);color:#fff3d6}
 .dt-cf:not(.used)::after{content:"Drag to compare";position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:3;padding:7px 14px;border-radius:99px;background:rgba(18,18,22,.6);color:#fff;font-size:11px;font-weight:600;letter-spacing:.05em;white-space:nowrap;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:dthint 2.8s ease-in-out infinite}
 @media (hover:none){.dt-cf:not(.used)::after{content:"Swipe to compare"}}
 @keyframes dthint{0%,100%{transform:translate(-50%,0);opacity:.95}50%{transform:translate(-50%,-4px);opacity:.75}}
