@@ -272,7 +272,7 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
 .dt-flow i{width:14px;height:1.5px;background:var(--hl)}
 
 /* toolkit: palette + tools */
-.dt-kit{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);margin-top:clamp(40px,6vw,70px)}
+.dt-kit{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);margin-top:clamp(40px,6vw,70px);align-items:start}
 .dt-box{padding:clamp(20px,2.4vw,30px);border:1px solid var(--hl);border-radius:30px;background:var(--tile)}
 .dt-box h3{margin:0 0 4px;font-weight:500;font-size:1.15rem;letter-spacing:-.02em}
 .dt-box>p{margin:0 0 18px;color:var(--muted);font-weight:300;font-size:.92rem}
@@ -500,10 +500,10 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
 
 /* design goals */
 .dt-goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.dt-g{padding:22px;border:1px solid var(--hl);border-radius:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 12%,transparent),transparent 75%)}
+.dt-g{padding:22px;border:1px solid var(--hl);border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 12%,transparent),transparent 75%)}
 .dt-g svg{width:30px;height:30px;margin-bottom:14px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .dt-g b{display:block;font-weight:500;font-size:1.1rem;letter-spacing:-.01em}
-.dt-g span{display:inline-block;margin-top:12px;padding:5px 13px;border-radius:99px;background:var(--blue);color:#14120d;font-weight:500;font-size:.82rem}
+.dt-g span{display:inline-block;margin-top:12px;padding:5px 13px;border-radius:7px;background:var(--blue);color:#14120d;font-weight:500;font-size:.82rem}
 @media (max-width:860px){.dt-hmw{grid-template-columns:1fr}.dt-pov p{max-width:none}}
 @media (prefers-reduced-motion:reduce){.dt-an,.dt-jd,.dt-jc .ln,.dt-jc .ar,.dt-pov mark{transition:none}.dt-jc .ln{stroke-dashoffset:0}}
 
@@ -557,14 +557,12 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
 .dt-ft.f1{background:color-mix(in srgb,var(--text) 8%,var(--tile))}.dt-ft.f1 i,.dt-ft.f1 b{background:color-mix(in srgb,var(--text) 22%,transparent)}
 .dt-ft.f2{background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 80%,#fff),var(--blue))}.dt-ft.f2 i{background:rgba(20,18,13,.28)}.dt-ft.f2 b{background:rgba(255,255,255,.55)}.dt-ft.f2 i:last-of-type{background:#14120d}
 .dt-flows{display:grid;gap:12px}
-.dt-fl{padding:20px clamp(18px,2.4vw,28px);border:1px solid var(--hl);border-radius:26px;background:var(--tile)}
+.dt-fl{padding:20px clamp(18px,2.4vw,28px);border:1px solid var(--hl);border-radius:14px;background:var(--tile)}
 .dt-fl h6{margin:0 0 14px;font-weight:500;font-size:1rem}
-.dt-fl ol{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:0;padding:0;list-style:none}
-.dt-fl li{padding:8px 16px;border:1px solid var(--hl);border-radius:99px;font-size:.9rem;background:var(--page)}
-.dt-fl li+li{margin-left:26px;position:relative}
-.dt-fl li+li::before{content:"";position:absolute;left:-26px;top:50%;width:26px;border-top:1.5px solid var(--blue)}
-.dt-fl li+li::after{content:"";position:absolute;left:-8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-top:1.5px solid var(--blue);border-right:1.5px solid var(--blue);rotate:45deg}
-.dt-fl li.a,.dt-fl li.z{background:var(--blue);border-color:var(--blue);color:#14120d;font-weight:500}
+.dt-fl ol{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 30px;margin:0;padding:0;list-style:none;counter-reset:fl}
+.dt-fl li{counter-increment:fl;padding:0;border:0;border-radius:0;font-size:.95rem;background:none}
+.dt-fl li::before{content:counter(fl,decimal-leading-zero);margin-right:9px;color:var(--blue);font-size:.74rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.dt-fl li.a,.dt-fl li.z{font-weight:500}
 .dt-ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .dt-ds:has(.dt-box:only-child){grid-template-columns:1fr}
 .dt-ty .aa{font-size:clamp(4rem,8vw,6rem);line-height:1;letter-spacing:-.04em;font-weight:600;color:var(--blue)}
