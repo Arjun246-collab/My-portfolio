@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+<link rel="stylesheet" href="scrollbar.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Case study</title>
@@ -1654,5 +1655,7 @@ addEventListener('pageshow',function(e){if(e.persisted){document.body.style.opac
 $('theme').addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('navTheme',t)}catch(e){}});
 })();
 </script>
+<script src="scrollbar-dock.js" defer></script>
+<script src="scrollbars/scrollbar-dock.js" defer></script>
 </body>
 </html>
