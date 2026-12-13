@@ -1,10 +1,15 @@
 /* Portfolio scroll dock - full height, transparent.
    Transparent, full-height, floats over the right edge and appears only while scrolling.
    Add before </body>:  <script src="scrollbars/scrollbar-dock.js" defer></script>
+   Hide the section counter (01 /02): add  data-nocount.
+   Fully transparent by default; add  data-blur  to the script tag for a frosted-glass background.
+   The dock always spans the full height; its content automatically starts below any fixed
+   header button at the top right (force a value with  data-top="76", in pixels).
    Optional: name a section with data-sb="My name". */
 
 (function(){
   if(window.__sbRail)return;
+  var me=document.currentScript||document.querySelector('script[src*="scrollbar-dock"]'),BLUR=!!(me&&me.hasAttribute('data-blur')),NOCOUNT=!!(me&&me.hasAttribute('data-nocount')),TOPSET=me&&me.hasAttribute('data-top'),TOP=Math.max(0,parseInt(me&&me.getAttribute('data-top'),10)||0);
   window.__sbRail=1;
 
   var W=56,HIDE_MS=1400,
@@ -24,6 +29,8 @@
   'transition:opacity .4s ease,translate .5s cubic-bezier(.2,.8,.2,1);',
   'user-select:none;-webkit-user-select:none}',
   '.sbd.on{opacity:1;translate:0 0}',
+  '.sbd.nocount .sbd-c{display:none}',
+  '.sbd.blur{background:color-mix(in srgb,var(--sb) 45%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border-left:1px solid color-mix(in srgb,var(--sl) 70%,transparent)}',
   '.sbd.on .sbd-seg,.sbd.on .sbd-up{pointer-events:auto}',
   '.sbd[hidden]{display:none}',
   'html.sbd-on{scrollbar-width:none}html.sbd-on::-webkit-scrollbar{display:none}',
@@ -80,6 +87,9 @@
   var dock=document.createElement('nav');
   dock.className='sbd';
   dock.hidden=true;
+  if(BLUR)dock.classList.add('blur');
+  if(NOCOUNT)dock.classList.add('nocount');
+  if(TOPSET)dock.style.paddingTop=TOP+'px';
   dock.setAttribute('aria-label','Page progress and sections');
 
   dock.innerHTML=
@@ -145,6 +155,25 @@
     de.classList.toggle('sbd-on',on);
 
     if(!on)return;
+
+    if(!TOPSET){
+      /* start below any fixed header control that would sit under the dock */
+      var left=innerWidth-W-4,bot=0,cx=0;
+      [].forEach.call(document.body.querySelectorAll('*'),function(el){
+        if(dock.contains(el)||el===dock)return;
+        var r=el.getBoundingClientRect();
+        if(r.width<2||r.height<2||r.bottom<=0||r.top>160||r.right<=left||r.width>300||r.height>200)return;
+        for(var n=el;n&&n!==document.body;n=n.parentElement){
+          if(getComputedStyle(n).position==='fixed'){
+            if(getComputedStyle(el).visibility!=='hidden'&&r.bottom>=bot){bot=r.bottom;cx=r.left+r.width/2}
+            return;
+          }
+        }
+      });
+      /* line the bar up directly under that control */
+      dock.style.right=(bot&&cx?Math.max(0,Math.round(innerWidth-cx-W/2)):0)+'px';
+      dock.style.paddingTop=(bot?Math.ceil(bot+10):18)+'px';
+    }
 
     secs=collect().map(function(s){
       s.S=Math.max(0,Math.min(
