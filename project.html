@@ -746,7 +746,19 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
 .dt-aa small{font-size:.66rem;letter-spacing:.06em;font-weight:600;opacity:.85;color:var(--ink);white-space:nowrap}
 .dt-pv:hover .dt-aa b{transform:scale(1.06) rotate(-3deg)}
 .dt-chs{height:44px;gap:8px}
-.dt-ch{border-radius:99px}
+.dt-ch{border-radius:14px}
+/* before / after · clearer to use: tappable labels, active-side marker, first-visit hint */
+.dt-cf .lb{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;transition:color .3s,background .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .25s}
+.dt-cf .lb::before{content:"";width:6px;height:6px;border-radius:50%;margin-right:8px;background:currentColor;opacity:.35;transition:opacity .3s,background .3s,box-shadow .3s}
+.dt-cf[data-side="b"] .lb.l::before,.dt-cf[data-side="a"] .lb.r::before{opacity:1;background:#c6a66b;box-shadow:0 0 0 3px rgba(198,166,107,.3)}
+.dt-cf[data-side="b"] .lb.r,.dt-cf[data-side="a"] .lb.l{opacity:.72}
+.dt-cf .lb:hover{transform:translateY(-2px);opacity:1}
+.dt-cf .lb:focus-visible{outline:2px solid #c6a66b;outline-offset:3px}
+.dt-cf.hl .lb.l,.dt-cf.hr .lb.r{pointer-events:none}
+.dt-cf:not(.used)::after{content:"Drag to compare";position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:3;padding:7px 14px;border-radius:99px;background:rgba(18,18,22,.6);color:#fff;font-size:11px;font-weight:600;letter-spacing:.05em;white-space:nowrap;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:dthint 2.8s ease-in-out infinite}
+@media (hover:none){.dt-cf:not(.used)::after{content:"Swipe to compare"}}
+@keyframes dthint{0%,100%{transform:translate(-50%,0);opacity:.95}50%{transform:translate(-50%,-4px);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.dt-cf:not(.used)::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1334,10 +1346,18 @@ function initCompare(){
   [].forEach.call(document.querySelectorAll('.dt-cf'),function(f){
     var drag=false,sx=0,sy=0,mode='',busy=0;
     dtToneInit(f);
-    function set(v){v=Math.max(0,Math.min(100,v));f.style.setProperty('--cp',v+'%');f.setAttribute('aria-valuenow',Math.round(v));f.classList.toggle('hl',v<16);f.classList.toggle('hr',v>84)}
+    /* labels double as buttons: tap "Before" or "After" to glide to that side */
+    [].forEach.call(f.querySelectorAll('.lb'),function(l){var side=l.classList.contains('l')?100:0;
+      l.setAttribute('role','button');l.setAttribute('tabindex','0');l.setAttribute('aria-label',side===100?'Show the before picture':'Show the after picture');
+      function go(e){e.stopPropagation();glide(side)}
+      l.addEventListener('click',go);l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}});
+      l.addEventListener('pointerdown',function(e){e.stopPropagation()})});
+    function glide(t){used();var from=parseFloat(f.style.getPropertyValue('--cp'))||50;if(reduce){set(t);return}
+      var t0=performance.now();(function fr(now){var p=Math.min(1,(now-t0)/520),k=1-Math.pow(1-p,3);set(from+(t-from)*k);if(p<1)requestAnimationFrame(fr)})(t0)}
+    function set(v){v=Math.max(0,Math.min(100,v));f.style.setProperty('--cp',v+'%');f.setAttribute('aria-valuenow',Math.round(v));f.classList.toggle('hl',v<16);f.classList.toggle('hr',v>84);f.dataset.side=v>=50?'b':'a'}
     function at(e){var r=f.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
     function used(){f.classList.add('used');busy++}
-    f.addEventListener('pointerdown',function(e){used();sx=e.clientX;sy=e.clientY;mode=e.pointerType==='mouse'?'x':'';if(mode){drag=true;f.classList.add('drag');f.setPointerCapture(e.pointerId);at(e)}});
+    f.addEventListener('pointerdown',function(e){if(e.target.closest('.lb'))return;used();sx=e.clientX;sy=e.clientY;mode=e.pointerType==='mouse'?'x':'';if(mode){drag=true;f.classList.add('drag');f.setPointerCapture(e.pointerId);at(e)}});
     f.addEventListener('pointermove',function(e){
       if(!mode&&e.buttons!==0){var dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dx>6&&dx>dy){mode='x';drag=true;f.classList.add('drag');try{f.setPointerCapture(e.pointerId)}catch(x){}}}
       if(drag)at(e)});
@@ -1345,6 +1365,7 @@ function initCompare(){
     f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);
     f.addEventListener('keydown',function(e){used();var v=parseFloat(f.style.getPropertyValue('--cp'))||50;
       if(e.key==='ArrowLeft'){set(v-5);e.preventDefault()}else if(e.key==='ArrowRight'){set(v+5);e.preventDefault()}else if(e.key==='Home'){set(0)}else if(e.key==='End'){set(100)}});
+    set(parseFloat(f.dataset.st)||50);
     /* one gentle sweep when it scrolls into view, to show it can be dragged */
     var s0=parseFloat(f.dataset.st)||50;
     if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var t0=performance.now();
