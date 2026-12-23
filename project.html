@@ -765,6 +765,48 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
 @media (hover:none){.dt-cf:not(.used)::after{content:"Swipe to compare"}}
 @keyframes dthint{0%,100%{transform:translate(-50%,0);opacity:.95}50%{transform:translate(-50%,-4px);opacity:.75}}
 @media (prefers-reduced-motion:reduce){.dt-cf:not(.used)::after{animation:none}}
+
+/* ===== MOBILE FIXES: screens carousel + process cards (hero and desktop are unchanged) ===== */
+@media (max-width:860px){
+  /* each screen keeps its real shape: wide ones shrink to fit instead of being stretched or cut off */
+  .cg-card{height:auto;max-width:82vw;min-height:0}
+  .cg-card img{width:auto;height:auto;max-width:calc(82vw - 2px);max-height:var(--h)}
+  .cg-card.ph{width:min(82vw,calc(var(--h)*9/19.2))}
+  .cg-card.ph[style*="16/10"]{width:82vw}
+  .cg-cap{max-width:82vw}
+  /* stop the palette / tools cards from widening the page on small phones */
+  .dt-ds,.dt-ds:has(.dt-box:only-child){grid-template-columns:minmax(0,1fr)}
+  .dt-box{min-width:0}
+  .dt-pb{grid-template-columns:minmax(0,1fr)}
+  .dt-sw,.dt-pv>*{min-width:0}
+  .dt-sw span{overflow-wrap:anywhere}
+  .dt-ramp,.dt-chs{min-width:0;flex-wrap:wrap}
+  .dt-tools{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+}
+
+/* ===== MOBILE ALIGNMENT PASS ===== */
+@media (max-width:860px){
+  /* carousel arrows: counter on the left, both arrows together on the right */
+  .cg-ctl{justify-content:flex-start;gap:10px}
+  .cg-ctl .cg-count{margin-right:auto}
+  .cg-btn{width:48px;height:48px;flex:none;touch-action:manipulation}
+  /* stage pills: even rows without loose connector lines */
+  .dt-flow i{display:none}
+  /* number cards: two equal columns, an odd last card fills the row */
+  .dt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dt-stat:last-child:nth-child(odd){grid-column:1/-1}
+  /* idea matrix: keep the bottom-left label clear of the "Impact" axis */
+  .dt-mx .qa.b.l{padding-left:30px}
+  /* sketches sit straight so captions are not pushed off the edge */
+  .dt-sk,.dt-sk:hover{rotate:0deg;translate:none}
+}
+@media (max-width:480px){
+  .dt-tools{grid-template-columns:minmax(0,1fr)}
+}
+@media (hover:none){
+  .cg-btn:hover:not(:disabled){background:var(--tile);color:var(--text);border-color:var(--hl);transform:none}
+  .cg-btn:active:not(:disabled){background:var(--blue);color:#14120d;transform:scale(.94)}
+}
 </style>
 </head>
 <body>
