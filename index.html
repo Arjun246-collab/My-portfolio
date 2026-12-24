@@ -2236,6 +2236,59 @@
       filter: none
     }
 
+    /* mobile mock-up: only used when a mobile image is uploaded */
+    .duo {
+      position: absolute;
+      inset: 20px 20px 88px;
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: center
+    }
+
+    .vwslide .duo {
+      inset: 6%
+    }
+
+    .duo .mob {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: 64%;
+      aspect-ratio: 9/19.5;
+      box-sizing: border-box;
+      border: 6px solid #050506;
+      outline: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 30px;
+      overflow: hidden;
+      background: #101013;
+      box-shadow: 0 22px 30px -8px rgba(0, 0, 0, .45)
+    }
+
+    .duo.solo .mob {
+      position: relative;
+      height: 100%
+    }
+
+    .sxmedia .duo {
+      inset: 68px 24px 108px
+    }
+
+    .sxmedia:has(.duo)+.sxshade {
+      background: linear-gradient(to top, rgba(0, 0, 0, .82), rgba(0, 0, 0, .4) 16%, transparent 27%)
+    }
+
+    .duo .mob img,
+    .cover .duo .mob img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: cover;
+      object-position: top center;
+      filter: none
+    }
+
     .sxshade {
       position: absolute;
       inset: 0;
@@ -7110,7 +7163,7 @@
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
       function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ESC[c] }) }
-      function n(i) { var d = SCREENS[i]; return d.images && d.images.length ? d.images.length : (d.slides || 3) }
+      function n(i) { var d = SCREENS[i]; return Math.max((d.images || []).length, (d.mobile_images || []).length) || d.slides || 3 }
       function pal(i) { return PAL[i % PAL.length] }
       function sty(i) { var p = pal(i); return '--sbg:linear-gradient(140deg,' + p[0] + ',' + p[1] + ');--ps:' + (p[2] ? '#1e1f25' : '#fff') + ';--pk:' + (p[2] ? 'rgba(255,255,255,.14)' : 'rgba(20,18,13,.11)') }
       function ph(k) {
@@ -7122,7 +7175,10 @@
       }
       function slide(i, k) {
         var d = SCREENS[i], im = d.images && d.images[k];
-        return im ? '<img src="' + esc(im) + '" alt="' + esc(d.title) + ' screen ' + (k + 1) + '" loading="lazy" draggable="false">' : ph(k + i);
+        var mo = d.mobile_images && d.mobile_images[k];
+        var tag = function (u, label) { return '<img src="' + esc(u) + '" alt="' + esc(d.title) + label + (k + 1) + '" loading="lazy" draggable="false">' };
+        if (mo) return '<span class="duo' + (im ? '' : ' solo') + '">' + (im ? tag(im, ' screen ') : '') + '<span class="mob">' + tag(mo, ' mobile screen ').replace('<img ', '<img onload="this.parentNode.style.aspectRatio=Math.max(this.naturalWidth/this.naturalHeight,9/19.5)" ') + '</span></span>';
+        return im ? tag(im, ' screen ') : ph(k + i);
       }
 
       /* background colour follows the image you place (same idea as the Projects section) */
@@ -7158,6 +7214,7 @@
       function tintIn(root) {
         [].forEach.call(root.querySelectorAll('img'), function (img) {
           var host = img.closest('.sxcard,.vwslide,.vwth'); if (!host) return;
+          if (img.closest('.duo:not(.solo) .mob')) return; /* background colour follows the web image */
           var go = function () { tint(img, function (g) { host.style.setProperty('--sbg', g) }) };
           if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
         });
@@ -7211,7 +7268,7 @@
       function fillV(i) {
         var d = SCREENS[i], c = n(i), s = '', t = '', m = '';
         for (var k = 0; k < c; k++) {
-          var im = d.images && d.images[k];
+          var im = (d.images && d.images[k]) || (d.mobile_images && d.mobile_images[k]);
           s += '<div class="vwslide' + (d.fit === 'cover' ? ' cover' : '') + '" style="' + sty(i) + '">' + slide(i, k) + '</div>';
           t += '<button type="button" class="vwth" data-k="' + k + '" aria-label="Show image ' + (k + 1) + '" style="' + sty(i) + '">' + (im ? '<img src="' + esc(im) + '" alt="" loading="lazy" draggable="false">' : '') + '</button>';
         }
@@ -8384,7 +8441,7 @@
             return {
               title: r.title || '', cat: r.cat || '', year: r.year || '', desc: r.description || '', role: r.role || '', time: r.timeline || '', tools: r.tools || '',
               tags: arr(r.tags), link: r.project_slug ? 'project.html?slug=' + encodeURIComponent(r.project_slug) : (r.link || '#'),
-              images: arr(r.images).map(url).filter(Boolean), slides: r.slides || 3, fit: r.fit === 'cover' ? 'cover' : 'contain'
+              images: arr(r.images).map(url).filter(Boolean), mobile_images: arr(r.mobile_images).map(url).filter(Boolean), slides: r.slides || 3, fit: r.fit === 'cover' ? 'cover' : 'contain'
             };
           });
         }
