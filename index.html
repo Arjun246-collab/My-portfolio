@@ -5784,6 +5784,25 @@
         animation: none !important
       }
     }
+   /* phone frame in carousel + preview: same shape at every size */
+.duo{container-type:size}
+.duo .mob{
+  border-radius:5.3cqh;                 /* phone shown next to a web screen */
+  border-width:max(3px,1.72cqh)
+}
+.duo.solo .mob{border-radius:8.2cqh}    /* phone shown on its own */
+
+/* camera notch (dynamic island) */
+.duo .mob::after{
+  content:"";
+  position:absolute; z-index:3; pointer-events:none;
+  top:1.6%; left:50%; transform:translateX(-50%);
+  width:30%; aspect-ratio:3.4/1; border-radius:99px;
+  background:
+    radial-gradient(circle at 80% 50%, #3b4d73 0 9%, #0d1018 11% 20%, transparent 23%),
+    #020203;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06)
+}
   </style>
 </head>
 
