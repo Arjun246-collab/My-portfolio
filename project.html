@@ -900,6 +900,14 @@ html.cg-lock,html.cg-lock body{overflow:hidden}
 .dt-cmps .dt-cf[data-view="lens"] img:not(.bf){box-shadow:0 0 0 1px rgba(198,166,107,.65),0 4px 10px rgba(0,0,0,.14),0 18px 36px -18px rgba(0,0,0,.28)}
 .dt-cmps .dt-cf[data-view="lens"] img.bf{box-shadow:0 0 0 1px rgba(198,166,107,.45),0 22px 44px -24px rgba(0,0,0,.35)}
 .dt-cmps .dt-cmp .dt-cf:not([data-view="lens"]){box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px -14px rgba(0,0,0,.22)}
+/* ===== 3D layers: hovered card rises + drag to rotate ===== */
+.dt-cmps .dt-cf[data-view="lens"]{cursor:grab}
+.dt-cmps .dt-cf[data-view="lens"].spin{cursor:grabbing}
+.dt-cmps .dt-cf[data-view="lens"] img{pointer-events:auto;transform:translateY(-3%) perspective(1800px) rotateX(calc(46deg - var(--ty,0)*5deg + var(--rx,0deg))) rotateZ(calc(-20deg + var(--tx,0)*6deg + var(--rz,0deg))) scale(.62) translateZ(var(--z))}
+.dt-cmps .dt-cf[data-view="lens"] img.up{z-index:3;--z:150px;opacity:1}
+.dt-cmps .dt-cf[data-view="lens"].spin img{transition:none}
+.dt-cmps .dt-cf[data-view="lens"] img{transition:transform .65s cubic-bezier(.33,1,.45,1),z-index 0s linear .22s,box-shadow .4s}
+.dt-cmps .dt-cf[data-view="lens"].spin img{transition:none}
 </style>
 </head>
 <body>
@@ -1499,6 +1507,21 @@ function initCompare(){
     f.addEventListener('keydown',function(e){var d={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(d&&e.target===f){e.preventDefault();view('lens');move(x+d[0],y+d[1]);f.classList.add('used')}});
     [].forEach.call(btns,function(b){b.addEventListener('click',function(){view(b.dataset.v)})});
     [].forEach.call(f.querySelectorAll('.xr-pin'),function(p){p.addEventListener('click',function(){view('final');say.textContent=p.dataset.t;f.classList.add('used')})});
+        /* hovered card comes up; drag rotates, double-click resets */
+        /* hovered card comes up; drag rotates, double-click resets */
+    var imgs=f.querySelectorAll('img'),drag=null,rx=0,rz=0,want=null,wait=0,busy=0;
+    function lift(el){if(el&&el.classList.contains('up'))return;[].forEach.call(imgs,function(m){m.classList.toggle('up',m===el)});busy=Date.now()+700}
+    function cancel(){clearTimeout(wait);want=null}
+    /* rise only after the cursor rests on a card, and never mid-animation */
+    function aim(el){if(el===want)return;cancel();if(el.classList.contains('up'))return;want=el;wait=setTimeout(function(){want=null;lift(el)},Math.max(160,busy-Date.now()))}
+    function turn(){f.style.setProperty('--rx',rx+'deg');f.style.setProperty('--rz',rz+'deg')}
+    function stop(){drag=null;f.classList.remove('spin')}
+    f.addEventListener('pointermove',function(e){if(drag||e.pointerType==='touch')return;if(e.target.tagName==='IMG')aim(e.target);else cancel()});
+    f.addEventListener('pointerleave',function(){cancel();if(!drag)lift(null)});
+    f.addEventListener('pointerdown',function(e){if(f.dataset.view!=='lens'||e.button)return;cancel();if(e.target.tagName==='IMG')lift(e.target);drag={x:e.clientX,y:e.clientY,rx:rx,rz:rz};f.classList.add('spin');f.setPointerCapture(e.pointerId)});
+    f.addEventListener('pointermove',function(e){if(!drag)return;rz=drag.rz-(e.clientX-drag.x)*.35;rx=Math.max(-40,Math.min(24,drag.rx-(e.clientY-drag.y)*.25));turn()});
+    f.addEventListener('pointerup',stop);f.addEventListener('pointercancel',stop);
+    f.addEventListener('dblclick',function(){rx=rz=0;turn()});
     move(x,y);view('lens');
   });
 }
